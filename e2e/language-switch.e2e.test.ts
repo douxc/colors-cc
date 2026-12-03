@@ -158,8 +158,15 @@ describe.skipIf(!chromeAvailable)('language switch in a real browser', () => {
   afterAll(() => {
     cdp?.close()
     chrome?.kill('SIGKILL')
-    server?.close()
-    if (profile) rmSync(profile, { recursive: true, force: true })
+    if (server?.listening) server.close()
+    if (profile) {
+      try {
+        rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 })
+      } catch {
+        // Chrome can still be releasing files when the suite ends; a leftover
+        // temp profile is harmless.
+      }
+    }
   })
 
   it('switches language on pointer activation from every locale', async () => {
@@ -262,7 +269,7 @@ describe.skipIf(!chromeAvailable)('language switch in a real browser', () => {
       expect(metrics.bodyOverflow, label).toBe(false)
       expect(metrics.links.filter((link: any) => link.clipped).map((link: any) => link.locale), label).toEqual([])
       expect(metrics.links.filter((link: any) => !link.visible).map((link: any) => link.locale), label).toEqual([])
-      expect(metrics.themes.map((theme: any) => `${theme.w}x${theme.h}`), label).toEqual(['44x44', '44x44', '44x44'])
+      expect(metrics.themes.map((theme: any) => `${theme.w}x${theme.h}`), label).toEqual(['36x30', '36x30', '36x30'])
     }
   }, 120000)
 
@@ -285,4 +292,41 @@ describe.skipIf(!chromeAvailable)('language switch in a real browser', () => {
       (event.method === 'Log.entryAdded' && event.params.entry.level === 'error'))
     expect(errors.map(event => JSON.stringify(event.params).slice(0, 200))).toEqual([])
   })
+
+  it('serves a cached page when the site goes offline', async () => {
+    await viewport(1200)
+    await open('/en')
+    const registration = await cdp.evaluate<{ active: boolean }>(`(async () => {
+      const registration = await navigator.serviceWorker.register('/sw.js')
+      await navigator.serviceWorker.ready
+      return { active: !!registration.active }
+    })()`)
+    expect(registration.active).toBe(true)
+    await settle(1000)
+    const cacheCount = await cdp.evaluate<number>(`(async () => {
+      const cache = await caches.open('colors-cc-shell-v1')
+      return (await cache.keys()).length
+    })()`)
+    expect(cacheCount).toBeGreaterThanOrEqual(4)
+
+    server.closeAllConnections?.()
+    await new Promise<void>(resolve => server.close(() => resolve()))
+    await settle(300)
+    await cdp.send('Page.navigate', { url: `${origin}/en/tools/converter` })
+    await settle(5000)
+    const offline = await cdp.evaluate<{
+      title: string
+      heading: string
+      controlled: boolean
+      hasHome: boolean
+    }>(`({
+      title: document.title,
+      heading: document.querySelector('h1')?.textContent ?? '',
+      controlled: !!navigator.serviceWorker.controller,
+      hasHome: document.body.textContent.includes('Create reproducible placeholders')
+    })`)
+    expect(offline.controlled).toBe(true)
+    expect(offline.heading).toContain('Create, prepare, and deliver visual assets.')
+    expect(offline.hasHome).toBe(true)
+  }, 60000)
 })

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f9fc">
+  <meta name="theme-color" content="#f7f6f2">
   <!--__SEO_HEAD_START__-->
   <title>{{home.title}}</title>
   <meta name="description" content="{{home.description}}">
@@ -21,92 +21,127 @@
       line-height: var(--leading-hero);
       letter-spacing: var(--tracking-display);
     }
-    .hero-copy > p { max-width: 680px; margin: 22px 0 0; color: var(--text-muted); font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: var(--leading-copy); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 32px; }
+    .hero-copy > p { max-width: 680px; margin: var(--space-5) 0 0; color: var(--text-muted); font-size: clamp(1rem, 1.6vw, var(--text-xl)); line-height: var(--leading-copy); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-6); }
     .hero-action { min-height: 48px; display: inline-flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line-strong); color: var(--text); text-decoration: none; }
-    .hero-action strong { font-size: .98rem; line-height: var(--leading-control); }
-    .hero-action span { color: var(--text-subtle); font-size: .78rem; line-height: var(--leading-control); }
-    .hero-action::after { color: var(--text-subtle); content: '↗'; }
-    .hero-action:hover { border-color: var(--text); }
+    .hero-action strong { font-size: var(--text-lg); line-height: var(--leading-control); }
+    .hero-action span { color: var(--text-subtle); font-size: var(--text-xs); line-height: var(--leading-control); }
+    .hero-action::after { color: var(--text-subtle); content: '→'; }
+    .hero-action[data-external]::after { content: '↗'; }
     .hero-action:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
 
-    .workflow-showcase { margin: 0 0 clamp(58px, 8vw, 104px); }
+    .workflow-showcase { margin: 0 0 clamp(56px, 8vw, 104px); }
     .workflow-showcase-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .65fr); gap: 32px; align-items: end; margin-bottom: 28px; }
-    .workflow-showcase-head h2 { max-width: 760px; margin: 0; font-size: clamp(2rem, 4.6vw, 4.5rem); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
-    .workflow-showcase-head > p { max-width: 48ch; margin: 0 0 5px; color: var(--text-muted); font-size: .94rem; line-height: var(--leading-copy); }
+    .workflow-showcase-head h2 { max-width: 760px; margin: 0; font-size: clamp(2rem, 3.6vw, 3.6rem); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+    .workflow-showcase-head > p { max-width: 48ch; margin: 0 0 var(--space-1); color: var(--text-muted); font-size: var(--text-md); line-height: var(--leading-copy); }
     .product-stage { min-width: 0; margin: 0; overflow: hidden; border-radius: var(--radius-xl); background: var(--workspace-bg); }
     .product-result-image { width: 100%; height: auto; min-height: 360px; display: block; aspect-ratio: 1200 / 630; object-fit: cover; }
-    .product-caption { display: flex; justify-content: space-between; gap: 20px; padding: 14px 2px 0; color: var(--text-subtle); font-size: .74rem; line-height: var(--leading-control); }
+    .product-caption { display: flex; justify-content: space-between; gap: 20px; padding: var(--space-4) var(--space-1) 0; color: var(--text-subtle); font-size: var(--text-xs); line-height: var(--leading-control); }
     .product-caption strong { color: var(--text-muted); font-weight: 620; }
-    .tool-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); margin-top: 34px; border-top: 1px solid var(--line); }
+    .tool-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 72px); margin-top: var(--space-6); border-top: 1px solid var(--line); }
     .tool-index-group { min-width: 0; padding-top: 24px; }
-    .tool-index-head { display: grid; gap: 5px; margin-bottom: 10px; }
-    .tool-index-head h3 { margin: 0; font-size: 1.15rem; line-height: var(--leading-heading); }
-    .tool-index-head p { margin: 0; color: var(--text-subtle); font-size: .78rem; line-height: var(--leading-copy); }
+    .tool-index-head { display: grid; gap: var(--space-1); margin-bottom: var(--space-2); }
+    .tool-index-head h3 { margin: 0; font-size: var(--text-title); line-height: var(--leading-heading); }
+    .tool-index-head p { margin: 0; color: var(--text-subtle); font-size: var(--text-xs); line-height: var(--leading-copy); }
     .tool-index-nav { display: grid; }
-    .tool-index-link { min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
-    .tool-index-link::after { color: var(--text-subtle); content: '↗'; }
-    .tool-index-link:hover { color: var(--cyan); }
+    .tool-index-link { min-width: 0; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+    .tool-index-link::after { color: var(--text-subtle); content: '→'; }
+    .tool-index-link[data-external]::after { content: '↗'; }
     .tool-index-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-    .tool-index-link strong { font-size: .82rem; line-height: var(--leading-control); }
+    .tool-index-link strong { font-size: var(--text-sm); line-height: var(--leading-control); }
 
     .workbench { margin: 0 0 92px; overflow: hidden; border-block: 1px solid var(--line-strong); background: var(--surface-strong); }
-    .workbench-bar { min-height: 78px; display: flex; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+    .workbench-bar { min-height: 80px; display: flex; align-items: center; padding: var(--space-4) 20px; border-bottom: 1px solid var(--line); }
     .workbench-heading { min-width: 0; }
     .workbench-heading h2 { margin: 0; font-size: 1rem; line-height: var(--leading-heading); }
-    .workbench-heading p { margin: 5px 0 0; color: var(--text-subtle); font-size: .74rem; line-height: var(--leading-copy); }
+    .workbench-heading p { margin: var(--space-1) 0 0; color: var(--text-subtle); font-size: var(--text-xs); line-height: var(--leading-copy); }
 
     .workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 350px; min-height: 680px; }
 
-    .canvas-column { min-width: 0; padding: 18px; background: var(--workspace-bg); }
-    .canvas-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--text-subtle); font: .68rem/var(--leading-control) var(--font-mono); }
-    .canvas-actions { display: flex; flex-wrap: wrap; gap: 7px; }
-    .preview-stage { position: relative; min-height: 560px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--preview-bg); }
-    .preview-stage::before { position: absolute; inset: -20%; background: var(--preview-glow, radial-gradient(circle, rgba(167,139,250,.2), transparent 60%)); filter: blur(70px); opacity: .62; content: ''; transition: background 300ms ease; }
-    .preview-stage img { position: relative; z-index: 1; width: min(92%, 980px); max-height: 510px; aspect-ratio: var(--preview-ratio, 2 / 1); object-fit: cover; border: 1px solid var(--line-strong); border-radius: 17px; box-shadow: var(--shadow); transition: opacity 180ms ease, transform 220ms ease; }
+    .canvas-column { min-width: 0; padding: var(--space-4); background: var(--workspace-bg); }
+    .canvas-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; color: var(--text-subtle); font: var(--text-3xs)/var(--leading-control) var(--font-mono); font-variant-numeric: tabular-nums; }
+    .canvas-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .preview-stage { position: relative; min-height: 560px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-2xl); background: var(--preview-bg); }
+    .preview-stage::before { position: absolute; inset: -20%; background: var(--preview-glow, radial-gradient(circle, rgba(167,139,250,.2), transparent 60%)); filter: blur(70px); opacity: .62; content: ''; transition: background var(--duration-md) var(--ease-in-out); }
+    .preview-stage img { position: relative; z-index: 1; width: min(92%, 980px); max-height: 510px; aspect-ratio: var(--preview-ratio, 2 / 1); object-fit: cover; border: 1px solid var(--line-strong); border-radius: calc(var(--radius-2xl) - 3px); box-shadow: var(--shadow); transition: opacity var(--duration-sm) var(--ease-out), transform var(--duration-md) var(--ease-out); }
     .preview-stage.is-loading img { opacity: .45; transform: scale(.995); }
     .preview-loader { position: absolute; z-index: 3; width: 34px; height: 34px; border: 2px solid var(--line-strong); border-top-color: var(--cyan); border-radius: 50%; opacity: 0; animation: spin .8s linear infinite; }
     .preview-stage.is-loading .preview-loader { opacity: 1; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .inspector { min-width: 0; padding: 20px; border-left: 1px solid var(--line); background: var(--surface); }
-    .inspector-section + .inspector-section { margin-top: 22px; padding-top: 21px; border-top: 1px solid var(--line); }
-    .segmented { display: flex; flex-wrap: wrap; gap: 6px; }
-    .segment { min-width: 44px; min-height: 44px; padding: 0 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-soft); color: var(--text-muted); cursor: pointer; font-size: .72rem; line-height: var(--leading-control); }
-    .segment:hover { color: var(--text); border-color: var(--line-strong); }
-    .segment[aria-pressed="true"] { border-color: rgba(94,231,247,.46); background: rgba(94,231,247,.1); color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(94,231,247,.1); }
+    .inspector-section + .inspector-section { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--line); }
+    .segmented { display: flex; flex-wrap: wrap; gap: var(--space-2); }
     .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
-    .preset { min-width: 0; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: transparent; cursor: pointer; text-align: left; }
-    .preset[aria-pressed="true"] { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(94,231,247,.24); }
-    .preset-color { height: 42px; }
-    .preset-name { display: block; padding: 7px 8px; color: var(--text-muted); font-size: .68rem; line-height: var(--leading-control); overflow-wrap: anywhere; }
+    .preset { min-width: 0; }
     .range-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .range-head .field-error { flex-basis: 100%; }
-    .range-value { width: 74px; min-height: 44px; padding: 0 8px; text-align: right; }
-    .toggle-row { min-height: 44px; display: flex; align-items: center; gap: 9px; color: var(--text-muted); font-size: .76rem; line-height: var(--leading-control); }
-    .toggle-row input { margin-top: 4px; accent-color: var(--cyan); }
+    .range-value { width: 74px; min-height: 44px; padding: 0 8px; text-align: right; font-variant-numeric: tabular-nums; }
+    .range-head output { font-variant-numeric: tabular-nums; }
+    .toggle-row { min-height: 44px; display: flex; align-items: center; gap: var(--space-2); color: var(--text-muted); font-size: var(--text-xs); line-height: var(--leading-control); }
+    .toggle-row input[type="checkbox"][role="switch"] {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      margin: 0;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--surface-muted);
+      appearance: none;
+      cursor: pointer;
+      transition: background var(--duration-sm) var(--ease-out), border-color var(--duration-sm) var(--ease-out);
+    }
+    .toggle-row input[type="checkbox"][role="switch"]::before {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--paper-elevated);
+      box-shadow: 0 1px 2px rgba(29, 29, 31, .18);
+      content: '';
+      transition: transform var(--duration-sm) var(--ease-out);
+    }
+    .toggle-row input[type="checkbox"][role="switch"]:checked {
+      border-color: transparent;
+      background: var(--primary-bg);
+    }
+    .toggle-row input[type="checkbox"][role="switch"]:checked::before {
+      transform: translateX(18px);
+    }
 
     .output-dock { border-top: 1px solid var(--line); background: var(--surface-strong); }
-    .output-tabs { display: flex; gap: 2px; padding: 10px 14px 0; overflow-x: auto; }
-    .output-tab { min-width: 44px; min-height: 44px; padding: 0 13px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-subtle); cursor: pointer; font: .7rem/var(--leading-control) var(--font-mono); white-space: nowrap; }
+    .output-tabs { display: flex; gap: 2px; padding: var(--space-3) var(--space-4) 0; overflow-x: auto; }
+    .output-tab { min-width: 44px; min-height: 44px; padding: 0 var(--space-3); border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--text-subtle); cursor: pointer; font: var(--text-2xs)/var(--leading-control) var(--font-mono); white-space: nowrap; }
     .output-tab[aria-selected="true"] { border-color: var(--cyan); color: var(--cyan); }
-    .output-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 13px 16px 17px; }
-    .output-body .code-surface { min-height: 74px; max-height: 160px; margin: 0; }
+    .output-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: var(--space-3) var(--space-4); }
+    .output-body .code-surface { min-height: 72px; max-height: 160px; margin: 0; }
 
-    .content-section { padding: 74px 0 92px; }
-    .section-heading { max-width: 760px; margin-bottom: 42px; }
-    .section-heading h2 { margin: 0; font-size: clamp(2rem, 5vw, 4.3rem); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
-    .section-heading p { margin: 15px 0 0; color: var(--text-muted); line-height: var(--leading-copy); }
+    .content-section { padding: 72px 0 92px; }
+    .section-heading { max-width: 760px; margin-bottom: 40px; }
+    .section-heading h2 { margin: 0; font-size: clamp(2rem, 3.8vw, 3.4rem); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+    .section-heading p { margin: var(--space-4) 0 0; color: var(--text-muted); line-height: var(--leading-copy); }
     .developer-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: clamp(36px, 7vw, 96px); align-items: start; border-top: 1px solid var(--line); padding-top: 28px; }
     .developer-rule h3, .developer-resources h3 { margin: 0 0 8px; font-size: 1rem; line-height: var(--leading-heading); }
-    .developer-rule > p, .developer-resources > p { margin: 0 0 18px; color: var(--text-muted); font-size: .84rem; line-height: var(--leading-copy); }
+    .developer-rule > p, .developer-resources > p { margin: 0 0 var(--space-4); color: var(--text-muted); font-size: var(--text-sm); line-height: var(--leading-copy); }
     .developer-rule .code-surface { min-height: 92px; }
     .developer-resources { min-width: 0; }
     .developer-links { display: grid; }
-    .developer-link { min-height: 58px; display: grid; align-content: center; gap: 2px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
-    .developer-link strong { font-size: .8rem; line-height: var(--leading-control); }
-    .developer-link span { color: var(--text-subtle); font-size: .7rem; line-height: var(--leading-control); }
-    .developer-link:hover strong { color: var(--cyan); }
+    .developer-link { min-height: 56px; display: grid; align-content: center; gap: 2px; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+    .developer-link strong { font-size: var(--text-sm); line-height: var(--leading-control); }
+    .developer-link span { color: var(--text-subtle); font-size: var(--text-2xs); line-height: var(--leading-control); }
+
+    .hero-action:active,
+    .tool-index-link:active,
+    .developer-link:active { opacity: .72; }
+
+    @media (hover: hover) {
+      .hero-action:hover { border-color: var(--text); }
+      .tool-index-link:hover { color: var(--cyan); }
+      .developer-link:hover strong { color: var(--cyan); }
+    }
 
     @media (max-width: 1120px) {
       .workspace-grid { grid-template-columns: minmax(0, 1fr) 310px; }
@@ -120,28 +155,28 @@
       .developer-layout { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
-      .hero { padding: 28px 0 26px; }
+      .hero { padding: 28px 0 var(--space-5); }
       .hero h1 { font-size: clamp(2.35rem, 11vw, 3.05rem); }
-      .hero-copy > p { margin-top: 12px; font-size: .84rem; }
+      .hero-copy > p { margin-top: 12px; font-size: var(--text-sm); }
       .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-      .hero-action { min-height: 44px; justify-content: space-between; gap: 5px; }
-      .hero-action strong { font-size: .78rem; }
+      .hero-action { min-height: 44px; justify-content: space-between; gap: var(--space-1); }
+      .hero-action strong { font-size: var(--text-xs); }
       .hero-action span { display: none; }
-      .workflow-showcase { margin-bottom: 42px; }
-      .workflow-showcase-head { gap: 7px; margin-bottom: 14px; }
-      .workflow-showcase-head h2 { font-size: 1.65rem; }
-      .workflow-showcase-head > p { font-size: .76rem; }
-      .product-stage { min-height: 164px; border-radius: 16px; }
+      .workflow-showcase { margin-bottom: 40px; }
+      .workflow-showcase-head { gap: var(--space-2); margin-bottom: var(--space-4); }
+      .workflow-showcase-head h2 { font-size: var(--text-display-sm); }
+      .workflow-showcase-head > p { font-size: var(--text-xs); }
+      .product-stage { min-height: 164px; }
       .product-result-image { min-height: 164px; }
-      .product-caption { padding-top: 8px; font-size: .62rem; }
+      .product-caption { padding-top: 8px; font-size: var(--text-3xs); }
       .product-caption span { display: none; }
-      .tool-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
-      .tool-index-group { padding-top: 14px; }
-      .tool-index-head { min-height: 46px; margin-bottom: 2px; }
-      .tool-index-head h3 { font-size: .86rem; }
-      .tool-index-head p { font-size: .64rem; }
+      .tool-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: var(--space-4); }
+      .tool-index-group { padding-top: var(--space-4); }
+      .tool-index-head { min-height: 48px; margin-bottom: var(--space-1); }
+      .tool-index-head h3 { font-size: var(--text-control); }
+      .tool-index-head p { font-size: var(--text-3xs); }
       .tool-index-link { min-height: 44px; }
-      .tool-index-link strong { font-size: .68rem; overflow-wrap: anywhere; }
+      .tool-index-link strong { font-size: var(--text-3xs); overflow-wrap: anywhere; }
       main .button, main button { min-height: 44px; }
       main input:not([type="checkbox"]), main select { min-height: 44px; }
       .toggle-row, .developer-link { min-height: 44px; }
@@ -149,20 +184,20 @@
       .toggle-row input { margin-top: 0; }
       .segment, .output-tab { min-height: 44px; }
       .workbench { margin: 0 -8px 64px; }
-      .workbench-bar { min-height: 58px; padding: 9px 12px; }
-      .workbench-heading p { font-size: .66rem; }
+      .workbench-bar { min-height: 60px; padding: var(--space-2) var(--space-3); }
+      .workbench-heading p { font-size: var(--text-3xs); }
       .canvas-column { padding: 8px; }
       .canvas-toolbar { margin-bottom: 8px; }
       .preview-stage { min-height: 160px; }
-      .preview-stage img { width: 96%; max-height: 148px; border-radius: 12px; }
-      .inspector { padding: 14px; }
-      .inspector-section + .inspector-section { margin-top: 16px; padding-top: 15px; }
+      .preview-stage img { width: 96%; max-height: 148px; border-radius: var(--radius-panel); }
+      .inspector { padding: var(--space-4); }
+      .inspector-section + .inspector-section { margin-top: 16px; padding-top: var(--space-4); }
       .preset-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .output-body { grid-template-columns: 1fr; }
       .output-body .button { width: 100%; }
       .content-section { padding: 52px 0 64px; }
       .section-heading { margin-bottom: 28px; }
-      .developer-layout { gap: 34px; padding-top: 20px; }
+      .developer-layout { gap: var(--space-6); padding-top: 20px; }
     }
   </style>
 </head>
@@ -181,7 +216,7 @@
           <a class="hero-action" data-brand-path="generate" href="#create">
             <strong>{{home.generate}}</strong><span>{{home.generateHint}}</span>
           </a>
-          <a class="hero-action" data-brand-path="prepare" href="__OFFLINE_TOOLS_URL__">
+          <a class="hero-action" data-brand-path="prepare" data-external href="__OFFLINE_TOOLS_URL__">
             <strong>{{home.prepare}}</strong><span>{{home.prepareHint}}</span>
           </a>
         </div>
@@ -200,9 +235,9 @@
         <section class="tool-index-group" data-workflow="prepare">
           <header class="tool-index-head"><h3>{{home.prepare}}</h3><p>{{home.prepareDescription}}</p></header>
           <nav class="tool-index-nav" aria-label="{{home.prepareTools}}">
-            <a class="tool-index-link" href="__OFFLINE_TOOLS_URL__"><strong>{{home.compress}}</strong></a>
-            <a class="tool-index-link" href="__OFFLINE_TOOLS_URL__"><strong>{{home.watermark}}</strong></a>
-            <a class="tool-index-link" href="__OFFLINE_TOOLS_URL__"><strong>{{home.arrange}}</strong></a>
+            <a class="tool-index-link" data-external href="__OFFLINE_TOOLS_URL__"><strong>{{home.compress}}</strong></a>
+            <a class="tool-index-link" data-external href="__OFFLINE_TOOLS_URL__"><strong>{{home.watermark}}</strong></a>
+            <a class="tool-index-link" data-external href="__OFFLINE_TOOLS_URL__"><strong>{{home.arrange}}</strong></a>
           </nav>
         </section>
       </div>
@@ -221,12 +256,15 @@
               <span id="canvasMeta">800 × 400</span>
               <div class="canvas-actions">
                 <a class="button button-quiet button-small" id="openImage" href="#" target="_blank" rel="noopener">{{home.openSvg}}</a>
-                <button class="button button-small" id="quickCopy" type="button">{{home.copyUrl}}</button>
+                <button class="button button-small copy-feedback-compact" id="quickCopy" type="button">{{home.copyUrl}}</button>
               </div>
             </div>
             <div class="preview-stage is-loading" id="previewStage">
               <div class="preview-loader" aria-hidden="true"></div>
               <img id="previewImage" src="" alt="{{home.previewAlt}}">
+              <div class="empty-state empty-state-inline" id="previewEmpty" hidden>
+                <p class="empty-state-title" id="previewEmptyTitle"></p>
+              </div>
             </div>
             <div class="status" id="previewStatus" role="status" aria-live="polite">{{status.rendering}}</div>
 <button class="button button-small" id="previewRetry" type="button" hidden>{{status.retry}}</button>
@@ -239,7 +277,7 @@
             <section class="inspector-section">
               <span class="section-label">{{home.palette}}</span>
               <div class="preset-grid" id="presetControls"></div>
-              <div class="field" style="margin-top:10px">
+              <div class="field" style="margin-top:8px">
                 <label for="customPalette">{{home.customColors}}</label>
                 <input class="input input-mono" id="customPalette" type="text" placeholder="#5EE7F7, #A78BFA, #F472B6" autocomplete="off" spellcheck="false">
                 <span class="field-hint">{{home.colorsHint}}</span>
@@ -248,7 +286,7 @@
 
             <section class="inspector-section">
               <span class="section-label">{{home.dimensions}}</span>
-<div class="segmented" aria-label="{{home.sizePresets}}"><button class="segment" type="button" data-size="800x800">{{home.square}}</button><button class="segment" type="button" data-size="800x400">{{home.card}}</button><button class="segment" type="button" data-size="1200x400">{{home.banner}}</button></div>
+<div class="segmented" aria-label="{{home.sizePresets}}"><button class="segment" type="button" data-size="800x800" aria-pressed="false">{{home.square}}</button><button class="segment" type="button" data-size="800x400" aria-pressed="false">{{home.card}}</button><button class="segment" type="button" data-size="1200x400" aria-pressed="false">{{home.banner}}</button></div>
               <div class="field">
                 <div class="range-head"><label for="widthRange">{{home.width}}</label><input class="input input-mono range-value" id="widthNumber" type="text" inputmode="numeric" value="800" aria-label="{{home.widthPixels}}"></div>
                 <input id="widthRange" type="range" min="50" max="4000" step="1" value="800">
@@ -274,7 +312,7 @@
                 <div class="range-head"><label for="speedRange">{{home.duration}}</label><input class="input input-mono range-value" id="speedNumber" type="text" inputmode="numeric" value="10" aria-label="{{home.duration}}"><output id="speedValue" for="speedRange">10s</output></div>
                 <input id="speedRange" type="range" min="1" max="30" step="1" value="10">
               </div>              <label class="toggle-row" for="attributionInput">
-                <input id="attributionInput" type="checkbox" checked>
+                <input id="attributionInput" type="checkbox" role="switch" checked>
                 <span>{{home.attribution}}</span>
               </label></details>
           </aside>
@@ -291,7 +329,7 @@
           </div>
           <div class="output-body" id="output-panel" role="tabpanel" aria-labelledby="output-tab-url">
             <pre class="code-surface" id="outputCode" tabindex="0"></pre>
-            <button class="button button-primary" id="copyOutput" type="button">{{home.copyApiUrl}}</button>
+            <button class="button button-primary copy-feedback-wide" id="copyOutput" type="button">{{home.copyApiUrl}}</button>
           </div>
         </details>
       </section>
@@ -328,7 +366,7 @@
             <h3>{{home.copyRuleTitle}}</h3>
             <p>{{home.ruleHint}}</p>
             <pre class="code-surface" id="agentRule">{{home.rule}}</pre>
-            <button class="button button-primary button-block" id="copyAgentRule" type="button">{{home.copyRule}}</button>
+            <button class="button button-primary button-block copy-feedback-wide" id="copyAgentRule" type="button">{{home.copyRule}}</button>
           </section>
           <nav class="developer-resources" aria-label="{{home.resources}}">
             <h3>{{home.resources}}</h3>

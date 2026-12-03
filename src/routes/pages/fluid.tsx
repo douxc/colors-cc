@@ -33,9 +33,9 @@ export const createFluidRoute = (config: SiteConfig, locale: Locale): Hono => {
         <section class="panel" aria-labelledby="fluid-preview-title">
           <header class="panel-header"><div><h2 id="fluid-preview-title">${m.liveAnimated}</h2><p>${m.animatedHint}</p></div></header>
           <div class="panel-body">
-            <div class="preview-frame" id="fluid-preview-frame"><img id="fluid-preview" src="" alt="${h.previewAlt}"></div>
+            <div class="preview-frame" id="fluid-preview-frame"><img id="fluid-preview" src="" alt="${h.previewAlt}"><div class="empty-state empty-state-inline" id="fluid-empty" hidden><p class="empty-state-title" id="fluid-empty-title"></p></div></div>
             <div class="status" id="fluid-status" role="status" aria-live="polite">${ui.rendering}</div>
-            <div class="field-actions"><button class="button button-primary" id="copy-fluid-url" type="button">${h.copyUrl}</button>
+            <div class="field-actions"><button class="button button-primary copy-feedback-compact" id="copy-fluid-url" type="button">${h.copyUrl}</button>
               <button class="button" id="fluid-retry" type="button" hidden>${ui.retry}</button></div>
             <details class="inspector-section"><summary>${m.developer}</summary>
               <pre class="code-surface" id="fluid-url" tabindex="0"></pre>
@@ -49,6 +49,7 @@ export const createFluidRoute = (config: SiteConfig, locale: Locale): Hono => {
         const palette = get('fluid-palette'), speed = get('fluid-speed-number'), range = get('fluid-speed'), text = get('fluid-text')
         const preview = get('fluid-preview'), frame = get('fluid-preview-frame'), status = get('fluid-status')
         const output = get('fluid-url'), copy = get('copy-fluid-url'), retry = get('fluid-retry')
+        const empty = get('fluid-empty'), emptyTitle = get('fluid-empty-title')
         const state = Tools.read({ palette: ${scriptJson(PLACEHOLDER_PRESETS[0].colors.join(','))}, speed: '10', text: '' })
         palette.value = state.palette; speed.value = state.speed; range.value = state.speed; text.value = state.text
         const draft = () => ({ palette: palette.value, speed: speed.value, text: text.value })
@@ -64,6 +65,7 @@ export const createFluidRoute = (config: SiteConfig, locale: Locale): Hono => {
             Tools.fieldError(text, text.value.length > 100 ? Tools.format(UI.textInvalid, { max: 100 }) : '')].every(Boolean)
           document.querySelectorAll('[data-palette]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.palette === parsed.colors.join(','))))
           copy.disabled = !valid; retry.hidden = true
+          empty.hidden = true; status.classList.remove('sr-only')
           if (!valid) {
             url = ''; output.textContent = ''; frame.setAttribute('aria-busy', 'false')
             Tools.status(status, UI.invalidDraft, 'error', hasPreview); return
@@ -72,17 +74,24 @@ export const createFluidRoute = (config: SiteConfig, locale: Locale): Hono => {
           if (text.value) params.set('text', text.value)
           url = api + '/fluid-placeholder?' + params.toString(); output.textContent = url
           const pendingUrl = url
-          frame.setAttribute('aria-busy', 'true'); Tools.status(status, UI.rendering, '', hasPreview)
+          frame.setAttribute('aria-busy', 'true'); Tools.busy(status, UI.rendering, hasPreview)
           timer = setTimeout(() => {
             const image = new Image()
             image.onload = () => {
               if (!requests.current(token.id)) return
-              preview.src = pendingUrl; hasPreview = true; frame.setAttribute('aria-busy', 'false')
+              preview.src = pendingUrl; preview.hidden = false; empty.hidden = true
+              hasPreview = true; frame.setAttribute('aria-busy', 'false')
+              status.classList.remove('sr-only')
               Tools.status(status, UI.previewReady, 'success'); retry.hidden = true
             }
             image.onerror = () => {
               if (!requests.current(token.id)) return
-              frame.setAttribute('aria-busy', 'false'); Tools.status(status, UI.previewFailed, 'error', hasPreview); retry.hidden = false
+              frame.setAttribute('aria-busy', 'false')
+              if (!hasPreview) {
+                preview.hidden = true; empty.hidden = false; emptyTitle.textContent = UI.previewFailed
+                status.classList.add('sr-only')
+              }
+              Tools.status(status, UI.previewFailed, 'error', hasPreview); retry.hidden = false
             }
             image.src = pendingUrl
           }, delay)

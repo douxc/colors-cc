@@ -4,6 +4,7 @@ import { createSeoMetadata } from '../seo'
 import {
   htmlLang,
   localePrefix,
+  localizedPath,
   type Locale,
   type SiteConfig
 } from '../site'
@@ -19,6 +20,7 @@ type LayoutProps = {
   desc: string
   path?: string
   eyebrow?: string
+  robots?: string
   children?: Child
 }
 
@@ -27,7 +29,10 @@ export const Layout: FC<LayoutProps> = (props) => {
   const prefix = localePrefix(props.locale)
   const path = props.path || ''
   const fullTitle = `${props.title} | colors-cc`
-  const seo = createSeoMetadata(props.config, props.locale, path, fullTitle, props.desc)
+  const baseSeo = createSeoMetadata(props.config, props.locale, path, fullTitle, props.desc)
+  const seo = props.robots
+    ? { ...baseSeo, robots: props.robots, structuredData: {} }
+    : baseSeo
   const structuredData = JSON.stringify(seo.structuredData).replace(/</g, '\\u003c')
 
   return (
@@ -35,14 +40,14 @@ export const Layout: FC<LayoutProps> = (props) => {
       <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#f7f9fc" />
+        <meta name="theme-color" content="#f7f6f2" />
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
         <meta name="author" content="colors-cc" />
         <meta name="robots" content={seo.robots} />
         <meta name="googlebot" content={seo.robots} />
-        <meta name="Baiduspider" content="index, follow" />
+        <meta name="Baiduspider" content={props.robots || 'index, follow'} />
         <meta name="applicable-device" content="pc,mobile" />
         {Object.entries(seo.verificationMeta).map(([name, content]) => (
           <meta name={name} content={content} />
@@ -53,7 +58,11 @@ export const Layout: FC<LayoutProps> = (props) => {
         ))}
         <link rel="sitemap" type="application/xml" href={`${props.config.origin}/sitemap.xml`} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="manifest" href="/site.webmanifest" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="manifest" href={localizedPath(props.locale, '/site.webmanifest')} />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content="colors-cc" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <link rel="preconnect" href={props.config.apiBaseUrl} crossorigin="" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={seo.canonicalUrl} />
@@ -71,7 +80,9 @@ export const Layout: FC<LayoutProps> = (props) => {
         <meta name="twitter:description" content={seo.description} />
         <meta name="twitter:image" content={seo.ogImage} />
         <meta name="twitter:image:alt" content={seo.title} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
+        {Object.keys(seo.structuredData).length > 0 && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
+        )}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <style dangerouslySetInnerHTML={{ __html: sharedStyles }} />
       </head>

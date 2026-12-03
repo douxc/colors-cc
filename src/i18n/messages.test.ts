@@ -35,7 +35,8 @@ describe('locale messages', () => {
 
   it('keeps machine values while showing Japanese presets and themes', async () => {
     const palette = await (await app.request('/ja/tools/random-palette')).text()
-    expect(palette).toContain('value="cyberpunk">サイバーパンク')
+    expect(palette).toContain('data-theme="cyberpunk"')
+    expect(palette).toContain('>サイバーパンク</button>')
     const fluid = await (await app.request('/ja/tools/fluid-placeholder')).text()
     expect(fluid).toContain('オーロラの配色を使用')
     expect(fluid).toContain('data-palette="#FFD6A5,#FFADAD,#E2A0FF"')
