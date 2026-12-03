@@ -9,18 +9,13 @@ export const themeInitScript = `
       }
     } catch {}
 
-    if (theme === 'system') {
-      delete root.dataset.theme
-      root.style.colorScheme = 'light dark'
-    } else {
-      root.dataset.theme = theme
-      root.style.colorScheme = theme
-    }
-
-    root.dataset.themePreference = theme
-    root.dataset.effectiveTheme = theme === 'system'
+    const effectiveTheme = theme === 'system'
       ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       : theme
+    root.dataset.theme = effectiveTheme
+    root.style.colorScheme = theme === 'system' ? 'light dark' : theme
+    root.dataset.themePreference = theme
+    root.dataset.effectiveTheme = effectiveTheme
   })()
 `
 
@@ -41,7 +36,7 @@ export const themeControlScript = `
 
     function updateThemeColor(theme) {
       const effectiveTheme = resolveTheme(theme)
-      if (themeColor) themeColor.setAttribute('content', effectiveTheme === 'dark' ? '#07080c' : '#f7f9fc')
+      if (themeColor) themeColor.setAttribute('content', effectiveTheme === 'dark' ? '#101011' : '#f7f6f2')
     }
 
     function resolveTheme(theme) {
@@ -60,7 +55,7 @@ export const themeControlScript = `
 
     function applyTheme(theme, persist) {
       if (theme === 'system') {
-        delete document.documentElement.dataset.theme
+        document.documentElement.dataset.theme = resolveTheme('system')
         document.documentElement.style.colorScheme = 'light dark'
       } else {
         document.documentElement.dataset.theme = theme
@@ -78,6 +73,10 @@ export const themeControlScript = `
       updateThemeColor(theme)
     }
 
+    // iOS Safari only applies :active to a touched control when the page listens
+    // for touches; this empty passive listener keeps the pressed states alive.
+    document.addEventListener('touchstart', () => {}, { passive: true })
+
     const initialTheme = storedTheme()
     applyTheme(initialTheme, false)
 
@@ -93,5 +92,11 @@ export const themeControlScript = `
     systemTheme.addEventListener?.('change', () => {
       if (storedTheme() === 'system') applyTheme('system', false)
     })
+
+    if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {})
+      })
+    }
   })()
 `

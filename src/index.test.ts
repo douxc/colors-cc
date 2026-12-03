@@ -169,6 +169,7 @@ describe('colors-cc Frontend', () => {
           name: string
           start_url: string
           icons: Array<{ src: string; sizes: string; type: string; purpose: string }>
+          screenshots: Array<{ src: string; sizes: string; type: string; form_factor: string; label: string }>
         }>
       ])
 
@@ -198,13 +199,86 @@ describe('colors-cc Frontend', () => {
       expect(manifest.name).toBe('colors-cc')
       expect(manifest.start_url).toBe('/en')
       expect(manifest.icons).toEqual([
-        {
-          src: '/favicon.svg',
-          sizes: 'any',
-          type: 'image/svg+xml',
-          purpose: 'any maskable'
-        }
+        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+        { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
       ])
+      expect(manifest.screenshots).toEqual([
+        { src: '/screenshots/home-narrow.jpg', sizes: '540x720', type: 'image/jpeg', form_factor: 'narrow', label: 'Placeholder workbench' },
+        { src: '/screenshots/home-wide.jpg', sizes: '960x600', type: 'image/jpeg', form_factor: 'wide', label: 'Home and color tools' }
+      ])
+    })
+
+    it('should serve localized manifests and PNG install icons', async () => {
+      const [zhResponse, jaResponse] = await Promise.all([
+        app.request('/zh/site.webmanifest'),
+        app.request('/ja/site.webmanifest')
+      ])
+      const [zh, ja] = await Promise.all([
+        zhResponse.json() as Promise<{ start_url: string; lang: string; description: string; shortcuts: Array<{ url: string }> }>,
+        jaResponse.json() as Promise<{ start_url: string; lang: string }>
+      ])
+      expect(zh.start_url).toBe('/zh')
+      expect(zh.lang).toBe('zh-CN')
+      expect(zh.description).toContain('AI 智能体')
+      expect(zh.shortcuts.map(shortcut => shortcut.url)).toContain('/zh/tools/converter')
+      expect(ja.start_url).toBe('/ja')
+      expect(ja.lang).toBe('ja')
+
+      for (const path of ['/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/apple-touch-icon.png']) {
+        const res = await app.request(path)
+        expect(res.status, path).toBe(200)
+        expect(res.headers.get('Content-Type'), path).toContain('image/png')
+        const bytes = new Uint8Array(await res.arrayBuffer())
+        expect(bytes.length, path).toBeGreaterThan(1000)
+        expect([...bytes.slice(0, 4)], path).toEqual([0x89, 0x50, 0x4e, 0x47])
+      }
+      for (const path of ['/screenshots/home-narrow.jpg', '/screenshots/home-wide.jpg']) {
+        const res = await app.request(path)
+        expect(res.status, path).toBe(200)
+        expect(res.headers.get('Content-Type'), path).toContain('image/jpeg')
+        const bytes = new Uint8Array(await res.arrayBuffer())
+        expect(bytes.length, path).toBeGreaterThan(10_000)
+        expect([...bytes.slice(0, 3)], path).toEqual([0xff, 0xd8, 0xff])
+      }
+    })
+
+    it('should serve a network-first service worker and register it from pages', async () => {
+      const [workerResponse, pageResponse] = await Promise.all([
+        app.request('/sw.js'),
+        app.request('/tools/converter')
+      ])
+      expect(workerResponse.status).toBe(200)
+      expect(workerResponse.headers.get('Content-Type')).toContain('application/javascript')
+      expect(workerResponse.headers.get('Cache-Control')).toContain('no-cache')
+      const worker = await workerResponse.text()
+      expect(() => new Function(worker)).not.toThrow()
+      expect(worker).toContain("const CACHE = 'colors-cc-shell-v1'")
+      expect(worker).toContain("addEventListener('fetch'")
+      expect(worker).toContain('AbortController')
+      expect(worker).toContain('4000')
+      expect(worker).toContain('url.origin !== self.location.origin')
+      expect(worker).not.toContain('api.colors-cc.top')
+
+      const page = await pageResponse.text()
+      expect(page).toContain("navigator.serviceWorker.register('/sw.js')")
+    })
+
+    it('should expose install metadata and a localized manifest on every shell', async () => {
+      const shells = [
+        { path: '/', manifest: '/en/site.webmanifest' },
+        { path: '/zh', manifest: '/zh/site.webmanifest' },
+        { path: '/ja', manifest: '/ja/site.webmanifest' },
+        { path: '/tools/converter', manifest: '/en/site.webmanifest' },
+        { path: '/zh/tools/converter', manifest: '/zh/site.webmanifest' }
+      ]
+      for (const shell of shells) {
+        const html = await (await app.request(shell.path)).text()
+        expect(html, shell.path).toContain(`<link rel="manifest" href="${shell.manifest}"`)
+        expect(html, shell.path).toContain('rel="apple-touch-icon"')
+        expect(html, shell.path).toContain('name="mobile-web-app-capable"')
+        expect(html, shell.path).toContain('name="apple-mobile-web-app-title"')
+      }
     })
   })
 
@@ -565,7 +639,7 @@ describe('colors-cc Frontend', () => {
         expect(offlineLinks, route.path).toHaveLength(3)
 
         if (route.locale === 'zh') {
-          expect(html).toContain('生成、处理并交付视觉素材。')
+          expect(html.replaceAll('\u200b', '')).toContain('生成、处理并交付视觉素材。')
           expect(html).toContain('生成可复现的占位图与精选配色')
           expect(workflowNavigation).toContain('占位图')
           expect(workflowNavigation).toContain('转换器')
@@ -593,7 +667,7 @@ describe('colors-cc Frontend', () => {
     it('should reserve the mobile first viewport for the placeholder controls', () => {
       const mobileBreakpoint = homeTemplate.slice(homeTemplate.indexOf('@media (max-width: 620px)'))
 
-      expect(mobileBreakpoint).toContain('.hero { padding: 28px 0 26px; }')
+      expect(mobileBreakpoint).toContain('.hero { padding: 28px 0 var(--space-5); }')
       expect(mobileBreakpoint).toContain('.hero h1 { font-size: clamp(2.35rem, 11vw, 3.05rem); }')
       expect(mobileBreakpoint).toContain('.hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));')
       expect(mobileBreakpoint).toContain('.product-stage { min-height: 164px;')
@@ -601,7 +675,7 @@ describe('colors-cc Frontend', () => {
       expect(mobileBreakpoint).toContain('main .button, main button { min-height: 44px; }')
       expect(mobileBreakpoint).toContain('main input:not([type="checkbox"]), main select { min-height: 44px; }')
       expect(mobileBreakpoint).toContain('.toggle-row, .developer-link { min-height: 44px; }')
-      expect(mobileBreakpoint).toContain('.workbench-bar { min-height: 58px;')
+      expect(mobileBreakpoint).toContain('.workbench-bar { min-height: 60px;')
     })
   })
 
@@ -626,8 +700,8 @@ describe('colors-cc Frontend', () => {
 
       expect(chineseResponse.status).toBe(200)
       expect(chinese).toContain('<html lang="zh-CN">')
-      expect(chinese).toContain('生成、处理并交付视觉素材。')
-      expect(chinese).toContain('为每个智能体提供精确、可靠的上下文。')
+      expect(chinese.replaceAll('\u200b', '')).toContain('生成、处理并交付视觉素材。')
+      expect(chinese.replaceAll('\u200b', '')).toContain('为每个智能体提供精确、可靠的上下文。')
       expect(chinese).toContain('--leading-hero: 1.18;')
       expect(chinese).toContain('line-height: var(--leading-hero);')
       expect(chinese).toContain('href="/en"')
@@ -1049,7 +1123,7 @@ describe('colors-cc Frontend', () => {
       expect(html).not.toMatch(/\.panel \{[^}]*backdrop-filter:/s)
       expect(html).toMatch(/\.site-nav \{[^}]*min-height: 60px;/s)
       expect(html).toMatch(
-        /@media \(max-width: 760px\)[\s\S]*\.nav-switch-option \{[^}]*width: 44px;[^}]*height: 44px;[^}]*min-height: 44px;/
+        /@media \(max-width: 760px\)[\s\S]*\.nav-switch-option \{[^}]*width: 36px;[^}]*height: 30px;[^}]*min-height: 30px;/
       )
       // Language entries must outgrow the fixed square on compact viewports, or the
       // self-named labels are clipped; the broadening rule has to stay scoped to the
@@ -1139,14 +1213,16 @@ describe('colors-cc Frontend', () => {
       const html = await (await app.request('/tools/converter')).text()
 
       expect(html).toMatch(
-        /\.nav-segmented \{[^}]*padding: 0;[^}]*border: 0;[^}]*background: transparent;/s
+        /\.nav-segmented \{[^}]*padding: 2px;[^}]*border: 1px solid var\(--line\);[^}]*border-radius: var\(--radius-md\);[^}]*background: var\(--surface-soft\);/s
       )
-      expect(html).not.toContain('.nav-segmented { padding: 2px;')
       expect(html).toContain(
-        '.nav-switch-option:hover { color: var(--text); background: var(--surface-soft); }'
+        '.nav-switch-option:hover { color: var(--text); background: var(--hover-bg); }'
       )
       expect(html).toMatch(
-        /\.nav-switch-option\[aria-current='page'\],[^}]*background: var\(--surface-strong\);[^}]*color: var\(--text\);[^}]*box-shadow: none;/s
+        /\.nav-switch-option\[aria-current='page'\],[^}]*background: var\(--surface-strong\);[^}]*color: var\(--text\);[^}]*box-shadow: var\(--shadow-panel\);/s
+      )
+      expect(html).toMatch(
+        /\.nav-actions \.language-control \.nav-switch-option \{[^}]*width: auto;[^}]*padding-inline: var\(--space-2\);/s
       )
       expect(html).toMatch(
         /\.nav-actions > \.button-quiet \{[^}]*border: 0;[^}]*background: transparent;[^}]*color: var\(--text-muted\);/s
@@ -1165,8 +1241,8 @@ describe('colors-cc Frontend', () => {
       expect(html).toContain('width: calc(100% + (2 * var(--shell-inline-padding)));')
       expect(html).toContain('margin-left: calc(-1 * var(--shell-inline-padding));')
       expect(html).not.toContain('@media (min-width: 2048px)')
-      expect(html).toContain('--shell-inline-padding: 18px;')
-      expect(html).toContain('--shell-inline-padding: 14px;')
+      expect(html).toContain('--shell-inline-padding: 16px;')
+      expect(html).toContain('--shell-inline-padding: 12px;')
       expect(html).toContain('@media (max-width: 760px)')
       expect(html).toMatch(/\.site-nav \{[^}]*min-height: 56px;[^}]*flex-wrap: nowrap;/)
       expect(html).toContain('.nav-menu[open] > .nav-menu-panel {')
@@ -1191,9 +1267,9 @@ describe('colors-cc Frontend', () => {
     it('should render square theme buttons aligned with language buttons', async () => {
       const html = await (await app.request('/tools/converter')).text()
 
-      expect(html).toMatch(/\.nav-switch-option \{[^}]*width: 44px;/)
-      expect(html).toMatch(/\.nav-switch-option \{[^}]*height: 44px;/)
-      expect(html).toMatch(/\.nav-switch-option \{[^}]*min-height: 44px;/)
+      expect(html).toMatch(/\.nav-switch-option \{[^}]*width: 36px;/)
+      expect(html).toMatch(/\.nav-switch-option \{[^}]*height: 30px;/)
+      expect(html).toMatch(/\.nav-switch-option \{[^}]*min-height: 30px;/)
       expect(html).not.toContain('min-width: 30px')
       expect(html).not.toMatch(/\.nav-switch-option \{[^}]*height: 34px/)
       expect(html).not.toContain('.theme-option { padding-inline: 0;')
@@ -1217,6 +1293,25 @@ describe('colors-cc Frontend', () => {
       
       const text = await res.text()
       expect(text).toContain('colors-cc.top - Agent & LLM Documentation')
+    })
+
+    it('should serve a localized, noindex HTML page to browsers', async () => {
+      const [englishRes, chineseRes] = await Promise.all([
+        app.request('/some/random/path', { headers: { Accept: 'text/html' } }),
+        app.request('/zh/nope', { headers: { Accept: 'text/html' } })
+      ])
+
+      expect(englishRes.status).toBe(404)
+      expect(englishRes.headers.get('Content-Type')).toContain('text/html')
+      const english = await englishRes.text()
+      expect(english).toContain('Page not found')
+      expect(english).toContain('noindex, nofollow')
+      expect(english).toContain('class="site-nav"')
+
+      expect(chineseRes.status).toBe(404)
+      const chinese = await chineseRes.text()
+      expect(chinese).toContain('页面不存在')
+      expect(chinese).toContain('noindex, nofollow')
     })
   })
 

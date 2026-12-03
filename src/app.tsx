@@ -9,7 +9,8 @@ import skillsRoute from './routes/docs/skills'
 import { createJapaneseDocsRoute } from './routes/docs/japanese'
 import { createToolsRoute } from './routes/pages/tools'
 import { createRobotsRoute } from './routes/seo/robots'
-import { createSeoAssetsRoute } from './routes/seo/assets'
+import { createManifestRoute, createSeoAssetsRoute } from './routes/seo/assets'
+import { createServiceWorkerRoute } from './routes/seo/service-worker'
 import { createSitemapRoute } from './routes/seo/sitemap'
 import { withSearchVerification } from './search-verification'
 import { createSeoMetadata, renderSeoHead } from './seo'
@@ -21,6 +22,7 @@ import {
   type Locale,
   type SiteConfig
 } from './site'
+import { Layout } from './templates/Layout'
 import { renderSiteFooter, renderSiteNav, siteNavScript } from './templates/site-chrome'
 import { sharedStyles } from './templates/styles'
 import { themeControlScript, themeInitScript } from './templates/theme'
@@ -66,6 +68,7 @@ const decorateDocument = (
   return prefixInternalLinks(html, locale)
     .replace(/<html lang="[^"]+">/, `<html lang="${htmlLang(locale)}">`)
     .replace(/<!--__SEO_HEAD_START__-->[\s\S]*?<!--__SEO_HEAD_END__-->/, seoHead)
+    .replace('href="/site.webmanifest"', `href="${localePrefix(locale)}/site.webmanifest"`)
     .replace('__SITE_NAV__', renderSiteNav(config, locale, path))
     .replace('__SITE_FOOTER__', renderSiteFooter(config, locale))
 }
@@ -93,6 +96,8 @@ const createLocalizedPages = (
   includeTools = true
 ): App => {
   const app = new Hono<{ Bindings: Env; Variables: Variables }>()
+
+  app.route('/', createManifestRoute(config, locale))
 
   app.get('/', (c) => {
     const runtimeConfig = withSearchVerification(config, c.env)
@@ -124,6 +129,7 @@ export const createApp = (config: SiteConfig, templates: HtmlTemplates): App => 
   app.route('/', createRobotsRoute(config))
   app.route('/', createSitemapRoute(config))
   app.route('/', createSeoAssetsRoute(config))
+  app.route('/', createServiceWorkerRoute())
 
   for (const locale of config.enabledLocales) {
     app.route(localePrefix(locale), createLocalizedPages(config, locale, templates))
@@ -133,9 +139,43 @@ export const createApp = (config: SiteConfig, templates: HtmlTemplates): App => 
   app.route('/', createLocalizedPages(config, config.defaultLocale, templates, true))
 
   app.notFound((c) => {
+    const path = c.req.path
+    const acceptsHtml = (c.req.header('Accept') ?? '').includes('text/html')
     c.status(404)
-    c.header('Content-Type', 'text/plain; charset=utf-8')
     c.header('Cache-Control', 'public, max-age=3600')
+
+    if (acceptsHtml) {
+      const locale: Locale = path === '/zh' || path.startsWith('/zh/')
+        ? 'zh'
+        : path === '/ja' || path.startsWith('/ja/')
+          ? 'ja'
+          : 'en'
+      const messages = commonMessages[locale]
+      const prefix = localePrefix(locale)
+      return c.html(
+        <Layout
+          config={config}
+          locale={locale}
+          title={messages.notFoundTitle}
+          desc={messages.notFoundDescription}
+          path={path}
+          eyebrow="404"
+          robots="noindex, nofollow"
+        >
+          <section class="panel" style="margin-bottom:72px">
+            <div class="panel-body">
+              <div class="field-actions">
+                <a class="button button-primary" href={prefix}>{messages.backHome}</a>
+                <a class="button" href={`${prefix}/tools/converter`}>{messages.convert}</a>
+                <a class="button" href={`${prefix}/tools/random-palette`}>{messages.palettes}</a>
+              </div>
+            </div>
+          </section>
+        </Layout>
+      )
+    }
+
+    c.header('Content-Type', 'text/plain; charset=utf-8')
     return c.body(llmsContent)
   })
 

@@ -61,7 +61,7 @@ export const createConverterRoute = (config: SiteConfig, locale: Locale): Hono =
           <header class="panel-header"><div><h2 id="converter-preview-title">${m.visual}</h2><p>${m.visualHint}</p></div></header>
           <div class="panel-body">
             <div class="preview-frame" id="converter-preview" style="min-height:310px;background:#7C3AED">
-              <span class="signal-pill" id="preview-hex">#7C3AED</span>
+              <span class="signal-pill signal-pill-on-color" id="preview-hex">#7C3AED</span>
             </div>
             <div class="status" id="converter-status" role="status" aria-live="polite"></div>
             <button class="button" id="converter-retry" type="button" hidden></button>
@@ -135,7 +135,7 @@ export const createConverterRoute = (config: SiteConfig, locale: Locale): Hono =
             Tools.status(status, UI.choiceInvalid, 'error', hasResult); retry.hidden = false; return
           }
           if (!valid) { Tools.status(status, UI.invalidDraft, 'error', hasResult); retry.hidden = true; return }
-          Tools.status(status, Tools.format(UI.converting, { format: source.toUpperCase() }), '', hasResult)
+          Tools.busy(status, Tools.format(UI.converting, { format: source.toUpperCase() }), hasResult)
           preview.setAttribute('aria-busy', 'true'); retry.hidden = true
           timer = setTimeout(() => convert(token, inputs[source].value), delay)
         }

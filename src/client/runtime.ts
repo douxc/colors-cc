@@ -63,10 +63,16 @@ const Tools = (() => {
     return !message
   }
   function status(element, message, tone = '', previous = false) {
-    element.textContent = message + (previous ? ' · ' + UI.previous : '')
-    element.dataset.tone = tone
     element.setAttribute('role', 'status')
     element.setAttribute('aria-live', 'polite')
+    element.textContent = message + (previous ? ' · ' + UI.previous : '')
+    element.dataset.tone = tone
+  }
+  function busy(element, message, previous = false) {
+    element.setAttribute('role', 'status')
+    element.setAttribute('aria-live', 'off')
+    element.textContent = message + (previous ? ' · ' + UI.previous : '')
+    element.dataset.tone = ''
   }
   function intent() {
     let sequence = 0
@@ -158,6 +164,6 @@ const Tools = (() => {
     return success
   }
   const hex = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
-  return { read, save, track, palette, numberError, fieldError, status, intent, json, copy, format, hex }
+  return { read, save, track, palette, numberError, fieldError, status, busy, intent, json, copy, format, hex }
 })()
 `

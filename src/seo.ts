@@ -203,7 +203,11 @@ export const renderSeoHead = (metadata: SeoMetadata, config: SiteConfig): string
   ${alternates}
   <link rel="sitemap" type="application/xml" href="${config.origin}/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="colors-cc">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="${config.apiBaseUrl}" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:url" content="${escapeHtml(metadata.canonicalUrl)}">
