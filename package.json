@@ -17,16 +17,12 @@
     "validate": "pnpm typecheck && pnpm test"
   },
   "dependencies": {
-    "@jsquash/oxipng": "2.3.0",
-    "hono": "^4.0.0",
-    "libimagequant-wasm": "0.3.0"
+    "hono": "^4.0.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240222.0",
     "@types/jsdom": "21.1.7",
     "@types/node": "^24.13.3",
-    "esbuild": "0.27.3",
-    "googleapis": "^128.0.0",
     "jsdom": "26.1.0",
     "tsx": "^4.21.0",
     "typescript": "^5.0.0",

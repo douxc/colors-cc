@@ -119,7 +119,6 @@ export const renderSiteFooter = (
           <a href="${documentationPath(locale, '/openapi.json')}">OpenAPI</a>
           <a href="${documentationPath(locale, '/skills/colors-cc.md')}">${messages.agentSkill}</a>
           <a href="https://github.com/douxc/colors-cc/blob/main/LICENSE">GPL-3.0-or-later</a>
-          <a href="https://github.com/douxc/colors-cc/blob/main/THIRD_PARTY_NOTICES.md">${messages.notices}</a>
           ${renderFeedbackLink(config, locale)}
         </nav>
       </div>

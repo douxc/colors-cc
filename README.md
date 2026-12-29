@@ -326,11 +326,4 @@ the Worker response alone cannot override an edge-prepended rule.
 
 ## 📄 License
 
-This repository and its combined browser distribution are licensed under
-**GPL-3.0-or-later**. See [`LICENSE`](LICENSE).
-
-The PNG compression worker includes libimagequant and OxiPNG WebAssembly.
-Copyright notices, exact upstream versions, and component licenses are listed
-in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Reproducible build and
-corresponding-source instructions are in
-[`CORRESPONDING_SOURCE.md`](CORRESPONDING_SOURCE.md).
+This repository is licensed under **GPL-3.0-or-later**. See [`LICENSE`](LICENSE).

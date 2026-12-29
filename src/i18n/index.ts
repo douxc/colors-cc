@@ -32,7 +32,6 @@ export type CommonMessages = {
   feedbackLabel: string
   breadcrumb: string
   home: string
-  notices: string
   notFoundTitle: string
   notFoundDescription: string
   backHome: string
@@ -70,7 +69,6 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     feedbackLabel: 'Feedback',
     breadcrumb: 'Breadcrumb',
     home: 'Home',
-    notices: 'Third-party notices',
     notFoundTitle: 'Page not found',
     notFoundDescription: 'That address does not match a page on colors-cc.',
     backHome: 'Back to home'
@@ -106,7 +104,6 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     feedbackLabel: '反馈',
     breadcrumb: '面包屑导航',
     home: '首页',
-    notices: '第三方声明',
     notFoundTitle: '页面不存在',
     notFoundDescription: '该地址没有对应的页面。',
     backHome: '返回首页'
@@ -142,7 +139,6 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     feedbackLabel: 'フィードバック',
     breadcrumb: 'パンくずリスト',
     home: 'ホーム',
-    notices: 'サードパーティーの表記',
     notFoundTitle: 'ページが見つかりません',
     notFoundDescription: 'このアドレスに対応するページはありません。',
     backHome: 'ホームへ戻る'
