@@ -12,32 +12,39 @@ export const createPaletteRoute = (config: SiteConfig, locale: Locale): Hono => 
     ).join('')
     const skeletons = Array.from({ length: 5 }, () => '<div class="palette-swatch skeleton-swatch" aria-hidden="true"></div>').join('')
     const content = `
-      <div class="tool-layout">
-        <section class="panel tool-sticky" aria-labelledby="palette-controls-title">
-          <header class="panel-header"><div><h2 id="palette-controls-title">${m.paletteControls}</h2><p>${m.paletteHint}</p></div></header>
-          <div class="panel-body">
-            <div class="field"><span class="field-label" id="theme-label">${m.theme}</span>
-              <div class="segmented theme-segments" id="theme-controls" role="group" aria-labelledby="theme-label">${themeButtons}</div>
-            </div>
-            <div class="field-actions"><button class="button button-primary copy-feedback-wide" id="copy-palette" type="button" disabled>${m.copyPalette}</button></div>
-            <div class="status" id="palette-status" role="status" aria-live="polite">${ui.loading}</div>
-            <button class="button" id="palette-retry" type="button" hidden>${ui.retry}</button>
-            <button class="button" id="palette-reset" type="button" hidden>${ui.reset}</button>
-            <details class="inspector-section"><summary>${m.developer}</summary>
-              <span class="section-label">${m.api}</span><pre class="code-surface" id="palette-endpoint"></pre>
-              <button class="button button-small copy-feedback-medium" id="copy-endpoint" type="button">${m.copyRequest}</button>
-            </details>
+      <section class="gallery-section" aria-labelledby="palette-controls-title">
+        <div class="gallery-toolbar">
+          <div class="gallery-toolbar-group">
+            <span class="sr-only" id="palette-controls-title">${m.paletteControls}</span>
+            <span class="sr-only" id="theme-label">${m.theme}</span>
+            <div class="segmented" id="theme-controls" role="group" aria-labelledby="theme-label">${themeButtons}</div>
           </div>
-        </section>
-        <section class="panel" aria-labelledby="palette-result-title">
-          <header class="panel-header"><div><h2 id="palette-result-title">${m.generated}</h2><p>${m.swatchHint}</p></div>
-            <span class="signal-pill" id="palette-count">0</span></header>
-          <div class="panel-body">
-            <div class="palette-grid" id="palette-display" aria-label="${m.generatedColors}" aria-busy="true">${skeletons}</div>
-            <div class="empty-state" id="palette-empty" hidden><p class="empty-state-title" id="palette-empty-title"></p></div>
+          <div class="gallery-toolbar-group">
+            <span class="signal-pill" id="palette-count">0</span>
+            <button class="button button-primary copy-feedback-wide" id="copy-palette" type="button" disabled>${m.copyPalette}</button>
           </div>
-        </section>
-      </div>
+        </div>
+
+        <div class="palette-grid" id="palette-display" aria-label="${m.generatedColors}" aria-busy="true">${skeletons}</div>
+        <div class="empty-state" id="palette-empty" hidden><p class="empty-state-title" id="palette-empty-title"></p></div>
+
+        <div class="studio-meta-row" style="margin-top:var(--space-4)">
+          <div class="status" id="palette-status" role="status" aria-live="polite" style="margin-top:0">${ui.loading}</div>
+          <div class="gallery-toolbar-group">
+            <button class="button button-small" id="palette-retry" type="button" hidden>${ui.retry}</button>
+            <button class="button button-small" id="palette-reset" type="button" hidden>${ui.reset}</button>
+          </div>
+        </div>
+
+        <details class="gallery-disclosure">
+          <summary>${m.developer}</summary>
+          <div class="gallery-disclosure-body">
+            <span class="section-label">${m.api}</span>
+            <pre class="code-surface" id="palette-endpoint" style="margin:0"></pre>
+            <div><button class="button button-small copy-feedback-medium" id="copy-endpoint" type="button">${m.copyRequest}</button></div>
+          </div>
+        </details>
+      </section>
       <script>
       ;(() => {
         const themes = ${scriptJson(PALETTE_THEMES)}, api = ${scriptJson(config.apiBaseUrl)}

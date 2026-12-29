@@ -29,22 +29,27 @@ export const PLACEHOLDER_PRESETS = [
   {
     id: 'aurora',
     name: 'Aurora',
-    colors: ['#FFD6A5', '#FFADAD', '#E2A0FF']
-  },
-  {
-    id: 'cyberpunk',
-    name: 'Cyberpunk',
-    colors: ['#FCEE09', '#FF003C', '#00B8FF']
-  },
-  {
-    id: 'ocean',
-    name: 'Deep Ocean',
-    colors: ['#01CDFE', '#05FFA1', '#B967FF']
+    colors: ['#16213E', '#2B6CB0', '#4FD1C5']
   },
   {
     id: 'sunset',
     name: 'Sunset',
-    colors: ['#FF71CE', '#FFFB96', '#E24E1B']
+    colors: ['#2D1B3D', '#C84B58', '#F4A261']
+  },
+  {
+    id: 'ocean',
+    name: 'Ocean',
+    colors: ['#0B1D3A', '#125E8A', '#4DA8DA']
+  },
+  {
+    id: 'forest',
+    name: 'Forest',
+    colors: ['#132A13', '#31572C', '#84A955']
+  },
+  {
+    id: 'mono',
+    name: 'Monochrome',
+    colors: ['#18181B', '#52525B', '#A1A1AA']
   }
 ] as const
 

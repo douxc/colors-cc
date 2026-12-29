@@ -21,9 +21,9 @@ export const scriptJson = (value: unknown): string => JSON.stringify(value)
   .replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029')
 
 export const homeMessages = defineMessages({
-  title: ['Create, Prepare, and Deliver Visual Assets | colors-cc', '生成、处理并交付视觉素材 | colors-cc', '画像と配色を作成・編集 | colors-cc'],
-  description: ['Create reproducible placeholders and curated palettes, process images privately in your browser, and deliver precise outputs to people, code, and AI agents.', '生成可复现的占位图与精选配色，在浏览器中私密处理图片，并向用户、代码与 AI 智能体交付精确输出。', 'SVGプレースホルダーや配色を作成し、画像をブラウザー内で編集。結果をコピーして、デザイン、コード、AIエージェントに利用できます。'],
-  hero: ['Create, prepare, and deliver visual assets.', '生成、\u200b处理并\u200b交付\u200b视觉素材。', '画像と配色を、すぐに作成。'],
+  title: ['Ready-to-use, flowing SVG visuals | colors-cc', '一张随时可用、会流动的矢量图 | colors-cc', 'すぐ使える、動くSVG画像 | colors-cc'],
+  description: ['Deterministic SVG placeholders and curated palettes. Zero upload, zero account.', '可复现的 SVG 占位图与精选配色。无需上传，无需账户。', '同じURLで再現できるSVG画像と配色。アップロードもアカウントも不要です。'],
+  hero: ['Ready-to-use, flowing SVG visuals.', '一张随时可用、会流动的矢量图', 'すぐ使える、なめらかに動くSVG画像。'],
   begin: ['Choose how to begin', '选择开始方式', '目的に合ったツールを選ぶ'],
   generate: ['Generate', '生成', '作成'],
   prepare: ['Prepare', '处理', '画像を編集'],
@@ -47,7 +47,7 @@ export const homeMessages = defineMessages({
   watermark: ['Watermark', '添加水印', '透かしを追加'],
   arrange: ['Arrange', '排列', '画像を配置'],
   workbench: ['Placeholder workbench', '占位图工作台', 'プレースホルダー作成'],
-  workbenchHint: ['Tune size, palette, and text; the URL updates as you go.', '调整尺寸、配色和文字，链接会同步更新。', 'サイズ、配色、文字を調整すると、リンクも更新されます。'],
+  workbenchHint: ['Live SVG preview', '实时 SVG 预览', 'リアルタイムSVGプレビュー'],
   livePreview: ['Live placeholder preview', '占位图实时预览', '画像プレビュー'],
   openSvg: ['Open SVG', '查看 SVG', 'SVGを開く'],
   copyUrl: ['Copy URL', '复制 URL', '画像リンクをコピー'],
@@ -70,8 +70,8 @@ export const homeMessages = defineMessages({
   output: ['Generated output', '输出结果', 'コードと出力'],
   outputFormat: ['Output format', '输出格式', '出力形式'],
   agentPrompt: ['Agent prompt', '智能体提示词', 'AIへの指示'],
-  aiTitle: ['Give every agent precise, reliable context.', '为每个智能体\u200b提供\u200b精确、\u200b可靠的\u200b上下文。', 'AIエージェントにも、正確なAPI情報を。'],
-  aiDescription: ['Choose compact API context or a structured OpenAPI contract—both describe the same capabilities consistently.', '可选择精简的 API 上下文或结构化的 OpenAPI 契约；两者都能一致地描述相同能力。', 'APIの概要とOpenAPI仕様から選べます。どちらも同じAPIの機能を説明します。'],
+  aiTitle: ['Built for agents, too.', '同样为智能体而设计。', 'AIエージェントにも、そのまま。'],
+  aiDescription: ['Same capabilities described cleanly for coding tools and automated workflows.', '用精简、一致的上下文向编码工具与自动化流程描述同一套能力。', 'APIの概要とOpenAPI仕様から選べます。どちらも同じ機能を簡潔に説明します。'],
   copyRuleTitle: ['Copy an agent rule', '复制智能体规则', 'AI用のルールをコピー'],
   ruleHint: ['A short, precise rule keeps placeholder output reliable and consistent across coding tools.', '一条简短而精确的规则，让不同编码工具可靠、一致地生成占位图。', 'このルールをコーディング用AIに渡すと、同じ方法で画像を利用できます。'],
   rule: ['When UI code needs placeholder imagery, use https://api.colors-cc.top/placeholder directly. Encode # as %23, use palette with 2–10 colors, and never fetch or re-encode the SVG.', 'UI 代码需要占位图时，直接使用 https://api.colors-cc.top/placeholder。将 # 编码为 %23，palette 使用 2～10 种颜色，不要抓取或重新编码 SVG。', 'UIコードにプレースホルダーが必要な場合は https://api.colors-cc.top/placeholder を直接使用してください。# は %23 にエンコードし、palette には2〜10色を指定します。SVGを取得して再エンコードしないでください。'],
@@ -80,11 +80,20 @@ export const homeMessages = defineMessages({
   resourcesHint: ['Choose the smallest reliable context for your workflow.', '为当前工作流选择最精简、可靠的上下文。', '用途に合った資料を選んでください。'],
   llms: ['Compact API context', '精简 API 上下文', 'APIの簡潔な概要'],
   openapi: ['Structured contract', '结构化契约', '構造化されたAPI仕様'],
-  advanced: ['Advanced options', '高级选项', '詳細設定'],
+  advanced: ['Fine-tune', '精调参数', '細かく調整'],
+  tune: ['Tune', '精调', '調整'],
+  moreFormats: ['More formats', '更多格式', 'その他の形式'],
   sizePresets: ['Common sizes', '常用尺寸', 'よく使うサイズ'],
   square: ['Square', '方形', '正方形'],
   card: ['Card', '卡片', 'カード'],
-  banner: ['Banner', '横幅', 'バナー']
+  og: ['OG', 'OG', 'OG'],
+  banner: ['Banner', '横幅', 'バナー'],
+  pillarDeterministicTitle: ['Deterministic', '确定可复现', '同じURLで再現'],
+  pillarDeterministicDesc: ['Same URL, same pixels—today, next year, or inside an AI prompt.', '同一个 URL 永远渲染同一张图，在页面、代码与提示词中一致复用。', '同じURLなら、いつも同じ画像。コードやAIへの指示にそのまま使えます。'],
+  pillarVectorTitle: ['Pure SVG', '轻量矢量', '軽量なSVG'],
+  pillarVectorDesc: ['Served from the edge as crisp markup. Embed directly—never re-encode.', '从边缘直接输出轻量 SVG 标记，直接嵌入即可，无需抓取或转码。', '軽量なSVGとして即座に出力。取得や再エンコードなしで埋め込めます。'],
+  pillarPrivateTitle: ['Zero upload', '零上传隐私', 'アップロード不要'],
+  pillarPrivateDesc: ['No account required. Image compression, watermarks, and layout run locally.', '无需账户。图片压缩、水印与排版全程在浏览器本地完成。', 'アカウント不要。画像の圧縮・透かし・配置もブラウザー内で完結します。']
 })
 
 export const statusMessages = defineMessages({

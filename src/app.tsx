@@ -149,13 +149,11 @@ export const createApp = (config: SiteConfig, templates: HtmlTemplates): App => 
           eyebrow="404"
           robots="noindex, nofollow"
         >
-          <section class="panel" style="margin-bottom:72px">
-            <div class="panel-body">
-              <div class="field-actions">
-                <a class="button button-primary" href={prefix}>{messages.backHome}</a>
-                <a class="button" href={`${prefix}/tools/converter`}>{messages.convert}</a>
-                <a class="button" href={`${prefix}/tools/random-palette`}>{messages.palettes}</a>
-              </div>
+          <section class="gallery-section">
+            <div class="field-actions">
+              <a class="button button-primary" href={prefix}>{messages.backHome}</a>
+              <a class="button" href={`${prefix}/tools/converter`}>{messages.convert}</a>
+              <a class="button" href={`${prefix}/tools/random-palette`}>{messages.palettes}</a>
             </div>
           </section>
         </Layout>

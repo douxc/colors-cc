@@ -8,22 +8,26 @@ export const createColorNamesRoute = (config: SiteConfig, locale: Locale): Hono 
   app.get('/color-names', c => {
     const skeletons = Array.from({ length: 12 }, () => '<div class="skeleton-card" aria-hidden="true"></div>').join('')
     const content = `
-      <section class="panel" aria-labelledby="color-atlas-title" style="margin-bottom:72px">
-        <header class="panel-header"><div><h2 id="color-atlas-title">${m.namesPanelTitle}</h2><p>${m.namesHint}</p></div>
-          <span class="signal-pill" id="color-count">0</span></header>
-        <div class="panel-body">
-          <div class="field color-search-field"><label for="color-search">${m.searchLabel}</label>
-            <div class="field-actions"><input class="input" type="search" id="color-search" placeholder="${m.searchPlaceholder}" autocomplete="off">
-              <button class="button" type="button" id="clear-search">${m.clear}</button></div>
-          </div>
-          <div class="status" id="color-status" role="status" aria-live="polite">${ui.loading}</div>
-          <button class="button" type="button" id="color-retry" hidden>${ui.retry}</button>
-          <div class="empty-state" id="color-empty" hidden>
-            <p class="empty-state-title" id="color-empty-title"></p>
-            <p class="empty-state-copy" id="color-empty-copy">${ui.emptySearchHint}</p>
-          </div>
-          <div class="color-grid" id="color-grid" aria-label="${m.searchResults}" aria-busy="true" style="margin-top:18px">${skeletons}</div>
+      <section class="gallery-section" aria-labelledby="color-atlas-title">
+        <span class="sr-only" id="color-atlas-title">${m.namesPanelTitle}</span>
+        <div class="color-search-bar">
+          <label class="sr-only" for="color-search">${m.searchLabel}</label>
+          <input class="input" type="search" id="color-search" placeholder="${m.searchPlaceholder}" autocomplete="off">
+          <button class="button button-small" type="button" id="clear-search">${m.clear}</button>
+          <span class="signal-pill" id="color-count" style="margin-left:auto">0</span>
         </div>
+
+        <div class="studio-meta-row" style="margin-bottom:var(--space-4)">
+          <div class="status" id="color-status" role="status" aria-live="polite" style="margin-top:0">${ui.loading}</div>
+          <button class="button button-small" type="button" id="color-retry" hidden>${ui.retry}</button>
+        </div>
+
+        <div class="empty-state" id="color-empty" hidden>
+          <p class="empty-state-title" id="color-empty-title"></p>
+          <p class="empty-state-copy" id="color-empty-copy">${ui.emptySearchHint}</p>
+        </div>
+
+        <div class="color-grid" id="color-grid" aria-label="${m.searchResults}" aria-busy="true">${skeletons}</div>
       </section>
       <script>
       ;(() => {

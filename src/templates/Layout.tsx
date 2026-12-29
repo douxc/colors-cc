@@ -39,7 +39,7 @@ export const Layout: FC<LayoutProps> = (props) => {
       <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="theme-color" content="#f7f6f2" />
+        <meta name="theme-color" content="#f8f8f9" />
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
         <meta name="keywords" content={seo.keywords} />
@@ -92,7 +92,6 @@ export const Layout: FC<LayoutProps> = (props) => {
                 <span aria-hidden="true">/</span>
                 <span aria-current="page">{props.title}</span>
               </nav>
-              <p class="eyebrow">{props.eyebrow || messages.colorTool}</p>
               <h1>{props.title}</h1>
               <p>{props.desc}</p>
             </header>
@@ -102,7 +101,7 @@ export const Layout: FC<LayoutProps> = (props) => {
 
           <div
             class="site-chrome-slot"
-            dangerouslySetInnerHTML={{ __html: renderSiteFooter(props.config, props.locale) }}
+            dangerouslySetInnerHTML={{ __html: renderSiteFooter(props.config, props.locale, path) }}
           />
         </div>
         <script dangerouslySetInnerHTML={{ __html: themeControlScript }} />

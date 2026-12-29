@@ -10,6 +10,7 @@ export const placeholderScript = (locale: Locale, apiBaseUrl: string): string =>
   const presetLabels = ${scriptJson(presetMessages[locale])}
   const animated = new Set(['fluid', 'breathe', 'holographic', 'mesh'])
   const defaults = contract.placeholder.defaults
+  const presetPalettes = new Set(contract.placeholder.presets.map(preset => preset.colors.join(',').toUpperCase()))
   const state = Tools.read({ effect: defaults.effect, palette: defaults.palette.join(','),
     w: defaults.width, h: defaults.height, speed: defaults.speed, text: '', attribution: 'true' })
   const get = id => document.getElementById(id)
@@ -18,15 +19,25 @@ export const placeholderScript = (locale: Locale, apiBaseUrl: string): string =>
   const speed = get('speedNumber'), text = get('labelInput'), attribution = get('attributionInput')
   const effects = get('effectControls'), presets = get('presetControls')
   const copy = get('copyOutput'), quickCopy = get('quickCopy'), open = get('openImage')
+  const liveUrl = get('liveUrl'), fineTune = get('fineTunePanel')
   const code = get('outputCode'), retry = get('previewRetry'), meta = get('canvasMeta')
   const empty = get('previewEmpty'), emptyTitle = get('previewEmptyTitle')
   const resetButton = get('resetPlaceholder')
   const requests = Tools.intent()
   const sizeButtons = Array.from(document.querySelectorAll('[data-size]'))
+  const knownSizes = new Set(sizeButtons.map(button => button.dataset.size))
   let timer = null, loadingTimer = null, loadingHideTimer = null, loadingSince = 0
   let activeFormat = 'url', outputs = null, hasPreview = false
   width.value = state.w; height.value = state.h; palette.value = state.palette
   speed.value = state.speed; text.value = state.text; attribution.checked = !['false', '0'].includes(state.attribution)
+  const normalizePalette = value => value.split(',').map(color => color.trim().toUpperCase()).join(',')
+  if (fineTune && (
+    !presetPalettes.has(normalizePalette(palette.value)) ||
+    !knownSizes.has(width.value + 'x' + height.value) ||
+    String(speed.value) !== String(defaults.speed) ||
+    Boolean(text.value) ||
+    !attribution.checked
+  )) fineTune.open = true
   const draft = () => ({ effect: state.effect, palette: palette.value, w: width.value, h: height.value,
     speed: speed.value, text: text.value, attribution: String(attribution.checked) })
   Tools.track(draft)
@@ -49,10 +60,21 @@ export const placeholderScript = (locale: Locale, apiBaseUrl: string): string =>
     clearTimeout(loadingTimer); clearTimeout(loadingHideTimer); loadingSince = 0
     stage.classList.remove('is-loading')
   }
+  function updateGlow(colors) {
+    if (!colors || !colors.length) return
+    const c1 = colors[0]
+    const c2 = colors[1] || c1
+    const c3 = colors[2] || c2
+    stage.style.setProperty(
+      '--preview-glow',
+      'radial-gradient(circle at 22% 35%, ' + c1 + '52, transparent 58%), radial-gradient(circle at 78% 60%, ' + c2 + '4d, transparent 58%), radial-gradient(circle at 52% 85%, ' + c3 + '42, transparent 56%)'
+    )
+  }
   const htmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;')
   function updateOutput() {
     code.textContent = outputs ? outputs[activeFormat] : ''
+    if (liveUrl) liveUrl.textContent = outputs ? outputs.url : ''
     copy.textContent = activeFormat === 'url' ? labels.copyApiUrl : Tools.format(UI.copyFormat, {
       format: activeFormat === 'agent' ? labels.agentPrompt : activeFormat.toUpperCase()
     })
@@ -74,12 +96,11 @@ export const placeholderScript = (locale: Locale, apiBaseUrl: string): string =>
     const token = requests.begin()
     Tools.save(draft())
     effects.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.effect === state.effect)))
-    presets.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.colors === palette.value.split(',').map(value => value.trim().toUpperCase()).join(','))))
+    presets.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.colors === normalizePalette(palette.value))))
     get('widthRange').value = width.value; get('heightRange').value = height.value
     get('speedRange').value = speed.value; get('speedValue').textContent = speed.value + 's'
     get('speedField').hidden = !animated.has(state.effect)
     sizeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.size === width.value + 'x' + height.value)))
-    const normalizePalette = value => value.split(',').map(color => color.trim().toUpperCase()).join(',')
     resetButton.disabled = state.effect === defaults.effect
       && normalizePalette(palette.value) === normalizePalette(defaults.palette.join(','))
       && width.value === String(defaults.width) && height.value === String(defaults.height)
@@ -88,6 +109,7 @@ export const placeholderScript = (locale: Locale, apiBaseUrl: string): string =>
     copy.disabled = quickCopy.disabled = !colors
     open.setAttribute('aria-disabled', String(!colors))
     if (!colors) {
+      if (fineTune) fineTune.open = true
       outputs = null; updateOutput(); open.removeAttribute('href')
       cancelLoading(); empty.hidden = true; status.classList.remove('sr-only')
       stage.setAttribute('aria-busy', 'false')
@@ -95,6 +117,7 @@ export const placeholderScript = (locale: Locale, apiBaseUrl: string): string =>
       retry.hidden = true
       return
     }
+    updateGlow(colors)
     const params = new URLSearchParams({ w: width.value, h: height.value, effect: state.effect,
       palette: colors.join(',') })
     if (animated.has(state.effect)) params.set('speed', speed.value)

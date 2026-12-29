@@ -13,16 +13,16 @@ const sunIcon = `
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.8"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
     focusable="false"
   >
     <circle cx="12" cy="12" r="3.5"></circle>
-    <path d="M12 2v2M12 20v2M2 12h2M20 12h2"></path>
-    <path d="M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42"></path>
-    <path d="M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"></path>
+    <path d="M5.28 5.28l1.42 1.42M17.3 17.3l1.42 1.42"></path>
+    <path d="M5.28 18.72l1.42-1.42M17.3 6.7l1.42-1.42"></path>
   </svg>
 `
 
@@ -32,7 +32,7 @@ const moonIcon = `
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.8"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -48,7 +48,7 @@ const systemIcon = `
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.8"
+    stroke-width="1.75"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"
@@ -96,8 +96,6 @@ export const renderNavUtilityControlItems = (
   path: string
 ): string => {
   const messages = commonMessages[locale]
-  // A plain set of links: language choice must stay available without any scripted
-  // disclosure state, matching the always-visible theme control beside it.
   const languageControl = config.enabledLocales.length > 1
     ? `<div class="nav-preference-control language-control">
       <div class="nav-segmented" role="group" aria-label="${escapeAttribute(messages.languageControlLabel)}">

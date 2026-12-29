@@ -35,42 +35,50 @@ export const createConverterRoute = (config: SiteConfig, locale: Locale): Hono =
     }
     const order = [source, ...(target ? [target] : []), ...COLOR_FORMATS.filter(format => format !== source && format !== target)]
     const fields = order.map(format => `
-      <div class="field result-field" data-format-field="${format}">
+      <div class="result-field" data-format-field="${format}">
         <label for="${format}-input">${format.toUpperCase()}${format === target ? ` · ${m.target}` : ''}</label>
         <input class="input input-mono" id="${format}-input" placeholder="${EXAMPLES[format]}" autocomplete="off" spellcheck="false">
-        <div class="field-actions">
-          <button class="button button-small" type="button" data-example="${format}">${m.example}</button>
+        <div class="result-field-actions">
+          <button class="button button-quiet button-small" type="button" data-example="${format}">${m.example}</button>
           <button class="button button-small panel-copy-feedback" type="button" data-copy="${format}-input" disabled>${statusMessages[locale].copy}</button>
         </div>
       </div>`).join('')
     const links = COLOR_FORMATS.flatMap(from => COLOR_FORMATS.filter(to => from !== to).map(to =>
       `<a class="tool-link" href="${prefix}/tools/${from}-to-${to}">${from.toUpperCase()} → ${to.toUpperCase()}</a>`)).join('')
     const content = `
-      <div class="tool-layout converter-layout">
-        <section class="panel" aria-labelledby="converter-inputs-title">
-          <header class="panel-header"><div><h2 id="converter-inputs-title">${m.values}</h2><p>${m.valuesHint}</p></div></header>
-          <div class="panel-body">
-            <p class="field-hint" id="converter-source" role="status">${formatMessage(m.source, { format: source.toUpperCase() })}</p>
-            <div class="result-grid">${fields}</div>
-            <details class="inspector-section"><summary>${m.moreConversions}</summary>
-              <nav class="tool-links" aria-label="${m.conversionLinks}">${links}</nav>
-            </details>
-          </div>
-        </section>
-        <section class="panel tool-sticky" aria-labelledby="converter-preview-title">
-          <header class="panel-header"><div><h2 id="converter-preview-title">${m.visual}</h2><p>${m.visualHint}</p></div></header>
-          <div class="panel-body">
-            <div class="preview-frame" id="converter-preview" style="min-height:310px;background:#7C3AED">
+      <section class="gallery-section" aria-label="${m.values}">
+        <div class="converter-stage-grid">
+          <div>
+            <div class="preview-frame" id="converter-preview" style="background:#7C3AED">
               <span class="signal-pill signal-pill-on-color" id="preview-hex">#7C3AED</span>
             </div>
+            <div class="studio-meta-row" style="margin-top:var(--space-3)">
+              <p class="field-hint" id="converter-source" role="status" style="margin:0">${formatMessage(m.source, { format: source.toUpperCase() })}</p>
+              <button class="button button-small" id="converter-retry" type="button" hidden></button>
+            </div>
             <div class="status" id="converter-status" role="status" aria-live="polite"></div>
-            <button class="button" id="converter-retry" type="button" hidden></button>
-            <details class="inspector-section"><summary>${m.developer}</summary>
-              <span class="section-label">${m.apiHint}</span><pre class="code-surface">GET ${escapeHtml(config.apiBaseUrl)}/convert?hex=%237C3AED</pre>
+          </div>
+
+          <div>
+            <div class="result-grid">${fields}</div>
+
+            <details class="gallery-disclosure">
+              <summary>${m.moreConversions}</summary>
+              <div class="gallery-disclosure-body">
+                <nav class="tool-links" aria-label="${m.conversionLinks}">${links}</nav>
+              </div>
+            </details>
+
+            <details class="gallery-disclosure" style="margin-top:0">
+              <summary>${m.developer}</summary>
+              <div class="gallery-disclosure-body">
+                <span class="section-label">${m.apiHint}</span>
+                <pre class="code-surface" style="margin:0">GET ${escapeHtml(config.apiBaseUrl)}/convert?hex=%237C3AED</pre>
+              </div>
             </details>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
       <script>
       ;(() => {
         const labels = ${scriptJson(m)}, examples = ${scriptJson(EXAMPLES)}

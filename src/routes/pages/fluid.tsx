@@ -13,36 +13,52 @@ export const createFluidRoute = (config: SiteConfig, locale: Locale): Hono => {
         <span class="preset-color" style="display:block;background:linear-gradient(135deg,${colors})"></span><span class="preset-name">${name}</span></button>`
     }).join('')
     const content = `
-      <div class="tool-layout">
-        <section class="panel tool-sticky" aria-labelledby="fluid-controls-title">
-          <header class="panel-header"><div><h2 id="fluid-controls-title">${m.animationControls}</h2><p>${m.fluidHint}</p></div></header>
-          <div class="panel-body">
-            <div class="field"><span class="field-label">${m.preset}</span><div class="preset-grid" id="fluid-presets">${presets}</div></div>
-            <div class="field"><label for="fluid-palette">${h.customColors}</label><input class="input input-mono" id="fluid-palette" autocomplete="off" spellcheck="false" aria-describedby="fluid-palette-hint">
-              <span class="field-hint" id="fluid-palette-hint">${h.colorsHint}</span></div>
-            <details class="inspector-section"><summary>${h.advanced}</summary>
-              <div class="field"><label for="fluid-speed-number">${h.duration}</label>
-                <input class="input input-mono" id="fluid-speed-number" type="text" inputmode="numeric">
-                <input id="fluid-speed" type="range" min="1" max="30" value="10" aria-label="${h.duration}">
-              </div>
-              <div class="field"><label for="fluid-text">${h.label} <span class="field-hint">${h.optional}</span></label>
-                <input class="input" id="fluid-text" maxlength="100" placeholder="${h.labelExample}" autocomplete="off"></div>
-            </details>
+      <section class="gallery-section" aria-labelledby="fluid-preview-title">
+        <span class="sr-only" id="fluid-preview-title">${m.liveAnimated}</span>
+        <div class="fluid-stage" id="fluid-preview-frame">
+          <img id="fluid-preview" src="" alt="${h.previewAlt}">
+          <div class="empty-state empty-state-inline" id="fluid-empty" hidden>
+            <p class="empty-state-title" id="fluid-empty-title"></p>
           </div>
-        </section>
-        <section class="panel" aria-labelledby="fluid-preview-title">
-          <header class="panel-header"><div><h2 id="fluid-preview-title">${m.liveAnimated}</h2><p>${m.animatedHint}</p></div></header>
-          <div class="panel-body">
-            <div class="preview-frame" id="fluid-preview-frame"><img id="fluid-preview" src="" alt="${h.previewAlt}"><div class="empty-state empty-state-inline" id="fluid-empty" hidden><p class="empty-state-title" id="fluid-empty-title"></p></div></div>
-            <div class="status" id="fluid-status" role="status" aria-live="polite">${ui.rendering}</div>
-            <div class="field-actions"><button class="button button-primary copy-feedback-compact" id="copy-fluid-url" type="button">${h.copyUrl}</button>
-              <button class="button" id="fluid-retry" type="button" hidden>${ui.retry}</button></div>
-            <details class="inspector-section"><summary>${m.developer}</summary>
-              <pre class="code-surface" id="fluid-url" tabindex="0"></pre>
-            </details>
+        </div>
+
+        <div class="fluid-controls-bar">
+          <div class="preset-grid" id="fluid-presets" aria-label="${m.preset}">${presets}</div>
+          <div class="gallery-toolbar-group">
+            <button class="button button-primary copy-feedback-compact" id="copy-fluid-url" type="button">${h.copyUrl}</button>
+            <button class="button button-small" id="fluid-retry" type="button" hidden>${ui.retry}</button>
           </div>
-        </section>
-      </div>
+        </div>
+
+        <div class="status" id="fluid-status" role="status" aria-live="polite">${ui.rendering}</div>
+
+        <details class="gallery-disclosure">
+          <summary>${h.advanced}</summary>
+          <div class="gallery-disclosure-body" style="max-width:640px">
+            <div class="field">
+              <label for="fluid-palette">${h.customColors}</label>
+              <input class="input input-mono" id="fluid-palette" autocomplete="off" spellcheck="false" aria-describedby="fluid-palette-hint">
+              <span class="field-hint" id="fluid-palette-hint">${h.colorsHint}</span>
+            </div>
+            <div class="field">
+              <label for="fluid-speed-number">${h.duration}</label>
+              <input class="input input-mono" id="fluid-speed-number" type="text" inputmode="numeric">
+              <input id="fluid-speed" type="range" min="1" max="30" value="10" aria-label="${h.duration}">
+            </div>
+            <div class="field">
+              <label for="fluid-text">${h.label} <span class="field-hint">${h.optional}</span></label>
+              <input class="input" id="fluid-text" maxlength="100" placeholder="${h.labelExample}" autocomplete="off">
+            </div>
+          </div>
+        </details>
+
+        <details class="gallery-disclosure" style="margin-top:0">
+          <summary>${m.developer}</summary>
+          <div class="gallery-disclosure-body">
+            <pre class="code-surface" id="fluid-url" tabindex="0" style="margin:0"></pre>
+          </div>
+        </details>
+      </section>
       <script>
       ;(() => {
         const get = id => document.getElementById(id), api = ${scriptJson(config.apiBaseUrl)}

@@ -36,7 +36,7 @@ export const themeControlScript = `
 
     function updateThemeColor(theme) {
       const effectiveTheme = resolveTheme(theme)
-      if (themeColor) themeColor.setAttribute('content', effectiveTheme === 'dark' ? '#101011' : '#f7f6f2')
+      if (themeColor) themeColor.setAttribute('content', effectiveTheme === 'dark' ? '#09090b' : '#f8f8f9')
     }
 
     function resolveTheme(theme) {
