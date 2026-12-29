@@ -4,7 +4,6 @@ import { createSeoMetadata } from '../seo'
 import {
   htmlLang,
   localePrefix,
-  localizedPath,
   type Locale,
   type SiteConfig
 } from '../site'
@@ -49,20 +48,12 @@ export const Layout: FC<LayoutProps> = (props) => {
         <meta name="googlebot" content={seo.robots} />
         <meta name="Baiduspider" content={props.robots || 'index, follow'} />
         <meta name="applicable-device" content="pc,mobile" />
-        {Object.entries(seo.verificationMeta).map(([name, content]) => (
-          <meta name={name} content={content} />
-        ))}
         <link rel="canonical" href={seo.canonicalUrl} />
         {seo.alternates.map(({ hreflang, href }) => (
           <link rel="alternate" hreflang={hreflang} href={href} />
         ))}
         <link rel="sitemap" type="application/xml" href={`${props.config.origin}/sitemap.xml`} />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-        <link rel="manifest" href={localizedPath(props.locale, '/site.webmanifest')} />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-title" content="colors-cc" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <link rel="preconnect" href={props.config.apiBaseUrl} crossorigin="" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={seo.canonicalUrl} />

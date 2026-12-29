@@ -32,8 +32,6 @@ const escapeXml = (value: string): string => value.replaceAll('&', '&amp;').repl
 
 const renderUrl = (config: SiteConfig, locale: Locale, path: string): string => {
   const loc = localizedUrl(config.origin, locale, path)
-  const priority = path === '/' ? '1.0' : '0.8'
-  const frequency = path === '/' ? 'daily' : 'weekly'
   const alternates = hreflangAlternates(path)
     .map(({ hreflang, href }) =>
       `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeXml(href)}" />`)
@@ -41,15 +39,9 @@ const renderUrl = (config: SiteConfig, locale: Locale, path: string): string => 
   return `  <url>
     <loc>${loc}</loc>
 ${alternates}
-    <mobile:mobile type="pc,mobile" />
     <lastmod>${SITEMAP_LAST_MODIFIED}</lastmod>
-    <changefreq>${frequency}</changefreq>
-    <priority>${priority}</priority>
   </url>`
 }
-
-const sitemapUrls = (config: SiteConfig): string[] => config.enabledLocales
-  .flatMap(locale => PAGE_PATHS.map(path => localizedUrl(config.origin, locale, path)))
 
 export const createSitemapRoute = (config: SiteConfig): Hono => {
   const app = new Hono()
@@ -60,19 +52,12 @@ export const createSitemapRoute = (config: SiteConfig): Hono => {
       .join('\n')
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
-  xmlns:mobile="http://www.baidu.com/schemas/sitemap-mobile/1/">
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>`
     c.header('Content-Type', 'application/xml; charset=utf-8')
     c.header('Cache-Control', 'public, max-age=86400')
     return c.body(xml)
-  })
-
-  app.get('/sitemap.txt', (c) => {
-    c.header('Content-Type', 'text/plain; charset=utf-8')
-    c.header('Cache-Control', 'public, max-age=86400')
-    return c.body(`${sitemapUrls(config).join('\n')}\n`)
   })
 
   return app

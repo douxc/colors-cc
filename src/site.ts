@@ -11,7 +11,6 @@ export type SiteConfig = {
   defaultLocale: Locale
   enabledLocales: readonly Locale[]
   apiBaseUrl: string
-  verificationMeta?: Readonly<Record<string, string>>
   feedbackEmail?: string
 }
 
@@ -50,9 +49,6 @@ export const localizedPath = (locale: Locale, path = ''): string => {
 
 export const localizedUrl = (origin: string, locale: Locale, path = ''): string =>
   `${origin}${localizedPath(locale, path)}`
-
-export const supportsLocale = (config: SiteConfig, locale: Locale): boolean =>
-  config.enabledLocales.includes(locale)
 
 export const htmlLang = (locale: Locale): string => localeInfo[locale].lang
 

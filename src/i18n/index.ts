@@ -12,15 +12,9 @@ export type CommonMessages = {
   menu: string
   openNavigationMenu: string
   closeNavigationMenu: string
-  create: string
   convert: string
   palettes: string
-  colorNames: string
-  imageTools: string
-  forAi: string
   languageControlLabel: string
-  simplifiedChineseLabel: string
-  englishLabel: string
   themeControlLabel: string
   lightThemeLabel: string
   darkThemeLabel: string
@@ -28,8 +22,6 @@ export type CommonMessages = {
   footerNavigation: string
   footerTagline: string
   colorTool: string
-  agentSkill: string
-  feedbackLabel: string
   breadcrumb: string
   home: string
   notFoundTitle: string
@@ -49,15 +41,9 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     menu: 'Menu',
     openNavigationMenu: 'Open navigation menu',
     closeNavigationMenu: 'Close navigation menu',
-    create: 'Create',
     convert: 'Convert',
     palettes: 'Palettes',
-    colorNames: 'Color names',
-    imageTools: 'Image tools',
-    forAi: 'For AI',
     languageControlLabel: 'Language',
-    simplifiedChineseLabel: 'Simplified Chinese',
-    englishLabel: 'English',
     themeControlLabel: 'Theme',
     lightThemeLabel: 'Light theme',
     darkThemeLabel: 'Dark theme',
@@ -65,8 +51,6 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     footerNavigation: 'Footer navigation',
     footerTagline: 'Create, prepare, and deliver precise visual assets for people, code, and AI.',
     colorTool: 'Color tool',
-    agentSkill: 'Agent Skill',
-    feedbackLabel: 'Feedback',
     breadcrumb: 'Breadcrumb',
     home: 'Home',
     notFoundTitle: 'Page not found',
@@ -84,15 +68,9 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     menu: '菜单',
     openNavigationMenu: '打开导航菜单',
     closeNavigationMenu: '关闭导航菜单',
-    create: '创建',
     convert: '转换',
     palettes: '配色',
-    colorNames: '颜色名称',
-    imageTools: '图片工具',
-    forAi: 'AI 集成',
     languageControlLabel: '语言',
-    simplifiedChineseLabel: '简体中文',
-    englishLabel: '英文',
     themeControlLabel: '主题',
     lightThemeLabel: '亮色主题',
     darkThemeLabel: '暗色主题',
@@ -100,8 +78,6 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     footerNavigation: '页脚导航',
     footerTagline: '为用户、代码与 AI 工作流生成、处理并交付精确的视觉素材。',
     colorTool: '色彩工具',
-    agentSkill: '智能体技能',
-    feedbackLabel: '反馈',
     breadcrumb: '面包屑导航',
     home: '首页',
     notFoundTitle: '页面不存在',
@@ -119,15 +95,9 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     menu: 'メニュー',
     openNavigationMenu: 'メニューを開く',
     closeNavigationMenu: 'メニューを閉じる',
-    create: '作成',
     convert: '色変換',
     palettes: '配色',
-    colorNames: 'CSS色名',
-    imageTools: '画像ツール',
-    forAi: 'AI連携',
     languageControlLabel: '言語',
-    simplifiedChineseLabel: '简体中文',
-    englishLabel: 'English',
     themeControlLabel: 'テーマ',
     lightThemeLabel: 'ライトテーマ',
     darkThemeLabel: 'ダークテーマ',
@@ -135,8 +105,6 @@ export const commonMessages: Record<Locale, CommonMessages> = {
     footerNavigation: 'フッターナビゲーション',
     footerTagline: '画像と配色を作成・編集し、デザイン、コード、AIに利用できます。',
     colorTool: 'カラーツール',
-    agentSkill: 'エージェント用スキル',
-    feedbackLabel: 'フィードバック',
     breadcrumb: 'パンくずリスト',
     home: 'ホーム',
     notFoundTitle: 'ページが見つかりません',

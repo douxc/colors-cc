@@ -25,7 +25,6 @@ export type SeoMetadata = {
   ogImage: string
   robots: string
   structuredData: Record<string, unknown>
-  verificationMeta: Readonly<Record<string, string>>
 }
 
 const escapeHtml = (value: string): string => value
@@ -36,18 +35,10 @@ const escapeHtml = (value: string): string => value
 
 const pageName = (title: string): string => title.replace(/\s*\|\s*colors-cc$/i, '')
 
-const applicationCategory = (path: string): string => {
-  if (path === '/tools/image-compress') return 'MultimediaApplication'
-  if (path === '/tools/random-palette' || path === '/tools/color-names') return 'DesignApplication'
-  return 'DeveloperApplication'
-}
-
-const toolKeywords: Readonly<Record<string, { en: readonly string[]; zh: readonly string[] }>> = {
-  '/tools/image-compress': {
-    en: ['image compressor', 'compress png', 'compress jpeg', 'image watermark', 'batch image compression', 'browser image optimizer', 'no upload image tool'],
-    zh: ['在线图片压缩', 'PNG 压缩', 'JPEG 压缩', '图片水印', '批量压缩', '本地图片处理', '图片压缩工具']
-  }
-}
+const applicationCategory = (path: string): string =>
+  path === '/tools/random-palette' || path === '/tools/color-names'
+    ? 'DesignApplication'
+    : 'DeveloperApplication'
 
 const localizedKeywords = (locale: Locale, path: string): string => {
   if (locale === 'ja') return seoMessages.ja.keywords
@@ -59,10 +50,8 @@ const localizedKeywords = (locale: Locale, path: string): string => {
     .filter(Boolean)
     .flatMap(term => term.split('-'))
     .filter(term => term !== 'tools')
-  const specific = toolKeywords[path]
-  const base = specific ? (locale === 'zh' ? specific.zh : specific.en) : common
 
-  return [...new Set([...pathTerms, ...base])].join(', ')
+  return [...new Set([...pathTerms, ...common])].join(', ')
 }
 
 const createStructuredData = (
@@ -76,11 +65,6 @@ const createStructuredData = (
   const siteId = `${config.origin}/#website`
   const organizationId = `${config.origin}/#organization`
   const graph: Array<Record<string, unknown>> = []
-  const featureList = path === '/tools/image-compress'
-    ? locale === 'zh'
-      ? ['本地处理不上传', 'PNG/JPEG 智能压缩', '水印与排版', '批量导出']
-      : ['100% local, no upload', 'PNG/JPEG smart compression', 'Watermark & layout', 'Batch export']
-    : undefined
 
   if (path === '/') {
     graph.push(
@@ -123,7 +107,6 @@ const createStructuredData = (
     inLanguage: htmlLang(locale),
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
-    ...(featureList ? { featureList } : {}),
     author: { '@id': organizationId }
   })
 
@@ -175,8 +158,7 @@ export const createSeoMetadata = (
     ogLocaleAlternates: otherLocales,
     ogImage,
     robots: SEARCH_ROBOTS_POLICY,
-    structuredData: createStructuredData(config, locale, path, title, description, canonicalUrl),
-    verificationMeta: path === '/' ? (config.verificationMeta ?? {}) : {}
+    structuredData: createStructuredData(config, locale, path, title, description, canonicalUrl)
   }
 }
 
@@ -184,10 +166,6 @@ export const renderSeoHead = (metadata: SeoMetadata, config: SiteConfig): string
   const alternates = metadata.alternates
     .map(({ hreflang, href }) =>
       `<link rel="alternate" hreflang="${escapeHtml(hreflang)}" href="${escapeHtml(href)}">`)
-    .join('\n  ')
-  const verification = Object.entries(metadata.verificationMeta)
-    .map(([name, content]) =>
-      `<meta name="${escapeHtml(name)}" content="${escapeHtml(content)}">`)
     .join('\n  ')
   const structuredData = JSON.stringify(metadata.structuredData).replace(/</g, '\\u003c')
 
@@ -199,15 +177,10 @@ export const renderSeoHead = (metadata: SeoMetadata, config: SiteConfig): string
   <meta name="googlebot" content="${metadata.robots}">
   <meta name="Baiduspider" content="index, follow">
   <meta name="applicable-device" content="pc,mobile">
-  ${verification ? `${verification}\n  ` : ''}<link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}">
+  <link rel="canonical" href="${escapeHtml(metadata.canonicalUrl)}">
   ${alternates}
   <link rel="sitemap" type="application/xml" href="${config.origin}/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="colors-cc">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="${config.apiBaseUrl}" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:url" content="${escapeHtml(metadata.canonicalUrl)}">

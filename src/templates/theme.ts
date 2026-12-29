@@ -92,11 +92,5 @@ export const themeControlScript = `
     systemTheme.addEventListener?.('change', () => {
       if (storedTheme() === 'system') applyTheme('system', false)
     })
-
-    if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').catch(() => {})
-      })
-    }
   })()
 `
