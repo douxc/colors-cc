@@ -25,7 +25,7 @@ describe('placeholder visitor workflow', () => {
     expect(document.querySelector('main > .studio-hero')).not.toBeNull()
     expect(document.querySelectorAll('[data-workflow]')).toHaveLength(2)
     images[0].onload!()
-    expect(document.getElementById('previewStatus')!.textContent).toContain('プレビューを表示')
+    expect(document.getElementById('previewStatus')!.textContent).toContain('プレビューを更新')
     expect(document.getElementById('liveUrl')!.textContent).toBe(images[0].src)
   })
 
@@ -92,7 +92,7 @@ describe('placeholder visitor workflow', () => {
     expect((document.getElementById('quickCopy') as HTMLButtonElement).disabled).toBe(false)
     expect(document.getElementById('previewRetry')!.hidden).toBe(false)
     expect(document.getElementById('previewEmpty')!.hidden).toBe(false)
-    expect(document.getElementById('previewEmptyTitle')!.textContent).toContain('プレビューを読み込めませんでした')
+    expect(document.getElementById('previewEmptyTitle')!.textContent).toContain('プレビュー失敗')
     click('#quickCopy')
     await vi.advanceTimersByTimeAsync(0)
     expect(new URL(writeText.mock.calls[0][0]).searchParams.get('w')).toBe('900')
